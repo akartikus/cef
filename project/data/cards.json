@@ -1,0 +1,299 @@
+{
+ "backs": {
+  "sock": "images/cards/back-sock.webp",
+  "action": "images/cards/back-action.webp"
+ },
+ "families": [
+  {
+   "id": "stripes",
+   "name": "À rayures",
+   "question": "Est-ce une chaussette à rayures ?",
+   "marker_yes": "images/markers/stripes-yes.png",
+   "marker_no": "images/markers/stripes-no.png",
+   "button": "images/buttons/family-stripes-normal.png"
+  },
+  {
+   "id": "flowers",
+   "name": "À fleurs",
+   "question": "Est-ce une chaussette à fleurs ?",
+   "marker_yes": "images/markers/flowers-yes.png",
+   "marker_no": "images/markers/flowers-no.png",
+   "button": "images/buttons/family-flowers-normal.png"
+  },
+  {
+   "id": "night",
+   "name": "De nuit",
+   "question": "Est-ce une chaussette de nuit ?",
+   "marker_yes": "images/markers/night-yes.png",
+   "marker_no": "images/markers/night-no.png",
+   "button": "images/buttons/family-night-normal.png"
+  },
+  {
+   "id": "snack",
+   "name": "À croquer",
+   "question": "Est-ce une chaussette à croquer ?",
+   "marker_yes": "images/markers/snack-yes.png",
+   "marker_no": "images/markers/snack-no.png",
+   "button": "images/buttons/family-snack-normal.png"
+  },
+  {
+   "id": "sport",
+   "name": "De sport",
+   "question": "Est-ce une chaussette de sport ?",
+   "marker_yes": "images/markers/sport-yes.png",
+   "marker_no": "images/markers/sport-no.png",
+   "button": "images/buttons/family-sport-normal.png"
+  }
+ ],
+ "cards": [
+  {
+   "id": "stripes",
+   "type": "sock",
+   "category": "family",
+   "name": "À rayures",
+   "families": [
+    "stripes"
+   ],
+   "copies": 6,
+   "image": "images/cards/stripes.webp",
+   "character": "images/socks/stripes.png"
+  },
+  {
+   "id": "flowers",
+   "type": "sock",
+   "category": "family",
+   "name": "À fleurs",
+   "families": [
+    "flowers"
+   ],
+   "copies": 6,
+   "image": "images/cards/flowers.webp",
+   "character": "images/socks/flowers.png"
+  },
+  {
+   "id": "night",
+   "type": "sock",
+   "category": "family",
+   "name": "De nuit",
+   "families": [
+    "night"
+   ],
+   "copies": 6,
+   "image": "images/cards/night.webp",
+   "character": "images/socks/night.png"
+  },
+  {
+   "id": "snack",
+   "type": "sock",
+   "category": "family",
+   "name": "À croquer",
+   "families": [
+    "snack"
+   ],
+   "copies": 6,
+   "image": "images/cards/snack.webp",
+   "character": "images/socks/snack.png"
+  },
+  {
+   "id": "sport",
+   "type": "sock",
+   "category": "family",
+   "name": "De sport",
+   "families": [
+    "sport"
+   ],
+   "copies": 6,
+   "image": "images/cards/sport.webp",
+   "character": "images/socks/sport.png"
+  },
+  {
+   "id": "wildcard",
+   "type": "sock",
+   "category": "wildcard",
+   "name": "Passepartout",
+   "families": [
+    "stripes",
+    "flowers",
+    "night",
+    "snack",
+    "sport"
+   ],
+   "copies": 3,
+   "image": "images/cards/wildcard.webp",
+   "character": "images/socks/wildcard.png"
+  },
+  {
+   "id": "holes",
+   "type": "sock",
+   "category": "holes",
+   "name": "À trous",
+   "families": [],
+   "copies": 6,
+   "image": "images/cards/holes.webp",
+   "character": "images/socks/holes.png"
+  },
+  {
+   "id": "double-stripes-flowers",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À rayures / À fleurs",
+   "families": [
+    "stripes",
+    "flowers"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-stripes-flowers.webp",
+   "character": "images/socks/double-stripes-flowers.png"
+  },
+  {
+   "id": "double-stripes-night",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À rayures / De nuit",
+   "families": [
+    "stripes",
+    "night"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-stripes-night.webp",
+   "character": "images/socks/double-stripes-night.png"
+  },
+  {
+   "id": "double-stripes-snack",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À rayures / À croquer",
+   "families": [
+    "stripes",
+    "snack"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-stripes-snack.webp",
+   "character": "images/socks/double-stripes-snack.png"
+  },
+  {
+   "id": "double-stripes-sport",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À rayures / De sport",
+   "families": [
+    "stripes",
+    "sport"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-stripes-sport.webp",
+   "character": "images/socks/double-stripes-sport.png"
+  },
+  {
+   "id": "double-flowers-night",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À fleurs / De nuit",
+   "families": [
+    "flowers",
+    "night"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-flowers-night.webp",
+   "character": "images/socks/double-flowers-night.png"
+  },
+  {
+   "id": "double-flowers-snack",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À fleurs / À croquer",
+   "families": [
+    "flowers",
+    "snack"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-flowers-snack.webp",
+   "character": "images/socks/double-flowers-snack.png"
+  },
+  {
+   "id": "double-flowers-sport",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À fleurs / De sport",
+   "families": [
+    "flowers",
+    "sport"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-flowers-sport.webp",
+   "character": "images/socks/double-flowers-sport.png"
+  },
+  {
+   "id": "double-night-snack",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "De nuit / À croquer",
+   "families": [
+    "night",
+    "snack"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-night-snack.webp",
+   "character": "images/socks/double-night-snack.png"
+  },
+  {
+   "id": "double-night-sport",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "De nuit / De sport",
+   "families": [
+    "night",
+    "sport"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-night-sport.webp",
+   "character": "images/socks/double-night-sport.png"
+  },
+  {
+   "id": "double-snack-sport",
+   "type": "sock",
+   "category": "double-sided",
+   "name": "À croquer / De sport",
+   "families": [
+    "snack",
+    "sport"
+   ],
+   "copies": 1,
+   "image": "images/cards/double-snack-sport.webp",
+   "character": "images/socks/double-snack-sport.png"
+  },
+  {
+   "id": "steal",
+   "type": "action",
+   "name": "Vol",
+   "copies": 21,
+   "starting_hand": 3,
+   "in_draw": 3,
+   "effect": "Échange une de tes chaussettes avec celle d'un adversaire, sans les regarder.",
+   "image": "images/cards/steal.webp",
+   "character": "images/socks/steal.png"
+  },
+  {
+   "id": "double-knot",
+   "type": "action",
+   "name": "Double nœud",
+   "copies": 9,
+   "starting_hand": 1,
+   "in_draw": 3,
+   "effect": "Annule un Vol qui te vise. Joue-le à tout moment, même hors de ton tour.",
+   "image": "images/cards/double-knot.webp",
+   "character": "images/socks/double-knot.png"
+  },
+  {
+   "id": "draught",
+   "type": "action",
+   "name": "Courant d'air",
+   "copies": 6,
+   "starting_hand": 1,
+   "in_draw": 0,
+   "effect": "Regarde en secret une de tes chaussettes, puis repose-la.",
+   "image": "images/cards/draught.webp",
+   "character": "images/socks/draught.png"
+  }
+ ]
+}

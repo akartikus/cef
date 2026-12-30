@@ -1,0 +1,170 @@
+{
+ "name": "Chaussettes en fuite",
+ "tagline": "Trouve 2 paires de chaussettes sans les regarder.",
+ "your_turn": "À toi !",
+ "turn_instruction": "Choisis une seule des 4 possibilités.",
+ "turn_of": "C'est au tour de {player}.",
+ "ask_choose_card": "Choisis une de tes chaussettes.",
+ "ask_choose_family": "Est-ce une chaussette...",
+ "marker_yes": "Marqueur « {family} » posé.",
+ "marker_no": "Marqueur « {family} » barré.",
+ "pair_choose": "Choisis deux de tes chaussettes.",
+ "pair_yes": "C'est une paire.",
+ "pair_no": "Tu passes {n} tours.",
+ "steal_choose_own": "Choisis la chaussette que tu donnes.",
+ "steal_choose_other": "Choisis la chaussette que tu prends.",
+ "steal_alert": "{player} veut te voler !",
+ "steal_detail": "Sa {n}e chaussette contre ta {m}e.",
+ "steal_done": "Les deux chaussettes sont échangées.",
+ "steal_cancelled": "Double nœud ! Le Vol est perdu.",
+ "peek_choose": "Choisis la chaussette à regarder.",
+ "peek_only_you": "Toi seul la vois.",
+ "peek_mark": "Veux-tu la marquer ?",
+ "peek_stay_silent": "Ne rien dire",
+ "turns_to_skip": "Encore {n} tours à passer.",
+ "won": "Tu as trouvé tes 2 paires !",
+ "lost": "{player} a trouvé 2 paires.",
+ "deadlock": "Plus personne ne peut faire de paire.",
+ "draw": "Égalité !",
+ "game_code": "Donne ce code à tes amis (2 à 6 joueurs)",
+ "free_seat": "Place libre",
+ "pass_phone": "Passe le téléphone à {player}.",
+ "disconnected": "{player} s'est déconnecté.",
+ "peek_other_mark": "{player} a espionné et pose le marqueur « {family} ».",
+ "played_cards": "Cartes jouées :",
+ "ask_by": "{player} demande",
+ "ask_family": "{family} ?",
+ "steal_by": "{player} vole {target} !",
+ "steals_you": "{player} te vole !",
+ "you_steal": "Tu voles {player} !",
+ "help_pairs": "Les paires",
+ "help_turn": "Ton tour",
+ "help_cards": "Les cartes",
+ "help_double": "Double face",
+ "peek_by": "{player} espionne une chaussette.",
+ "quit_question": "Quitter la partie ?",
+ "quit_paused": "La partie est en pause.",
+ "keep_playing": "Continuer",
+ "quit": "Quitter",
+ "steal_tap_line": "Touche la ligne d'un adversaire pour l'agrandir.",
+ "knot_hint": "Il se joue quand on te vole.",
+ "wait_turn": "Attends ton tour pour jouer cette carte.",
+ "solo": "Jouer seul",
+ "online": "Jouer",
+ "online_title": "Jouer en ligne",
+ "your_name": "Ton prénom",
+ "choose_avatar": "Choisis ta chaussette",
+ "create_game": "Créer une partie",
+ "enter_code": "Code de la partie",
+ "join_game": "Rejoindre",
+ "resume_game": "Reprendre la partie",
+ "lobby_title": "Ta partie",
+ "copy_code": "Copier le code",
+ "code_copied": "Code copié.",
+ "start_game": "Commencer",
+ "ready_player": "prêt",
+ "away_player": "absent",
+ "waiting_host": "Le créateur de la partie va la lancer.",
+ "connecting": "Connexion...",
+ "reconnecting": "Connexion perdue. Nouvel essai...",
+ "quit_running": "La partie continue pendant ce temps.",
+ "need_name": "Écris ton prénom.",
+ "need_code": "Écris le code à 6 caractères.",
+ "error_offline": "Impossible de joindre le serveur.",
+ "error_no_room": "Aucune partie avec ce code.",
+ "error_room_full": "La partie est complète.",
+ "error_already_started": "La partie a déjà commencé.",
+ "error_too_few": "Il faut au moins 2 joueurs.",
+ "error_no_seat": "Cette partie n'existe plus.",
+ "error_old_version": "Mets le jeu à jour pour jouer en ligne.",
+ "turn_hint": "Demande, propose ou joue une carte.",
+ "time_up": "Temps écoulé, ton tour est passé.",
+ "pair_shown": "{player} propose une paire.",
+ "rules": [
+  {
+   "title": "But",
+   "color": "orange",
+   "lines": [
+    "Être le premier à poser 2 paires."
+   ]
+  },
+  {
+   "title": "Mise en place",
+   "color": "blue",
+   "lines": [
+    "Chaque joueur reçoit 6 chaussettes, en ligne devant lui, face cachée pour tout le monde, lui compris.",
+    "Chacun a 3 Vols, 1 Double nœud et 1 Courant d'air, plus une 6e carte secrète : un Vol ou un Double nœud.",
+    "Les cartes restantes sont écartées sans être vues. Il n'y a pas de pioche."
+   ]
+  },
+  {
+   "title": "Demander",
+   "color": "purple",
+   "lines": [
+    "À ton tour, tu fais une seule de ces 4 possibilités. Tu as 30 secondes, sinon ton tour est passé.",
+    "Tu montres une de tes chaussettes à tous les autres, sans la voir, et tu nommes une famille.",
+    "Réponse : OUI ou NON, toujours vraie. Le marqueur de cette famille se pose dessus, côté OUI ou côté barré. La chaussette est de nouveau cachée pour tous."
+   ]
+  },
+  {
+   "title": "Proposer une paire",
+   "color": "green",
+   "lines": [
+    "Tu montres deux de tes chaussettes aux autres, sans les voir.",
+    "OUI : la paire reste retournée, visible par tous, et ne sert plus.",
+    "NON : elles sont de nouveau cachées. Tu passes 2 tours la 1re fois, 3 la 2e, puis 4 à chaque erreur."
+   ]
+  },
+  {
+   "title": "Voler",
+   "color": "pink",
+   "lines": [
+    "Tu joues un Vol et tu échanges une de tes chaussettes avec celle d'un adversaire. Personne ne les regarde. Les marqueurs suivent leur chaussette.",
+    "Double nœud : il annule un Vol qui te vise, à tout moment, même quand tu passes ton tour. Les deux cartes sont perdues."
+   ]
+  },
+  {
+   "title": "Espionner",
+   "color": "blue",
+   "lines": [
+    "Tu joues ton Courant d'air et tu regardes une de tes chaussettes, toi seul.",
+    "Tu peux la marquer ou te taire, mais le marqueur doit être vrai."
+   ]
+  },
+  {
+   "title": "Cartes Action",
+   "color": "orange",
+   "lines": [
+    "Chacune sert une seule fois, puis reste visible devant toi."
+   ]
+  },
+  {
+   "title": "Paires et réponses",
+   "color": "purple",
+   "lines": [
+    "Même famille : paire.",
+    "Passepartout : toujours OUI. Paire avec tout, sauf une À trous.",
+    "Double face : OUI pour ses deux familles. Paire avec toute chaussette qui a une de ces familles.",
+    "À trous : toujours NON. Jamais de paire."
+   ]
+  },
+  {
+   "title": "Fin",
+   "color": "orange",
+   "lines": [
+    "Le premier qui pose 2 paires gagne.",
+    "Si plus personne ne peut faire de paire, celui qui en a le plus gagne."
+   ]
+  }
+ ],
+ "players_question": "Combien de joueurs ?",
+ "level_title": "Niveau des robots",
+ "level_easy": "Facile",
+ "level_medium": "Moyen",
+ "level_hard": "Difficile",
+ "settings": "Réglages",
+ "sound": "Sons",
+ "music": "Musique",
+ "vibration": "Vibrations",
+ "less_motion": "Animations réduites"
+}

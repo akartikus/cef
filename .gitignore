@@ -1,0 +1,20 @@
+# Build outputs
+build/
+
+# Godot cache
+.godot/
+project/android/
+
+# Server
+node_modules/
+.wrangler/
+
+# Secrets
+.env
+.env.*
+.dev.vars
+*.keystore
+*.jks
+
+# Local Claude settings
+.claude/settings.local.json

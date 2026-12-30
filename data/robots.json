@@ -1,0 +1,5 @@
+{
+ "easy": {"threshold": 0.4, "forget": 0.3, "block_chance": 0.3},
+ "medium": {"threshold": 0.6, "forget": 0.1, "block_chance": 0.5},
+ "hard": {"threshold": 0.7, "forget": 0.0, "block_chance": 0.6}
+}

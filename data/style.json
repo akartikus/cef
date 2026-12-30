@@ -1,0 +1,75 @@
+{
+ "font": {
+  "file": "fonts/GochiHand-Regular.ttf",
+  "display": 34,
+  "title": 28,
+  "subtitle": 24,
+  "text": 20,
+  "minimum": 16
+ },
+ "colors": {
+  "ink": "#3B2A20",
+  "paper": "#FFFDF6",
+  "bg_cream": "#FFFBF0",
+  "bg_yellow": "#FBE7A1",
+  "bg_table": "#CFE8D6",
+  "bg_blue": "#CFE4F7",
+  "primary": "#FFCE4F",
+  "yes": "#B2E2BC",
+  "no": "#F6B0A5",
+  "selection": "#FFC933",
+  "seat": "#F4EAD3",
+  "seat_active": "#FCDD85",
+  "disabled": "#E6E1D8",
+  "action": {
+   "ask": "#CDB8F4",
+   "pair": "#B2E2BC",
+   "steal": "#F6B0A5",
+   "peek": "#B4D9F7",
+   "double-knot": "#97DFD1"
+  },
+  "action_strong": {
+   "ask": "#7A45E0",
+   "pair": "#2E9E55",
+   "steal": "#E2412B",
+   "peek": "#2F7FD0",
+   "double-knot": "#1F9E8A"
+  },
+  "family_bg": {
+   "stripes": "#F9CBD6",
+   "flowers": "#E4D6FA",
+   "night": "#C5D9F7",
+   "snack": "#FBDFA9",
+   "sport": "#C6EDD3"
+  }
+ },
+ "card": {
+  "ratio": "63:88",
+  "corner_radius_width_ratio": 0.055,
+  "back_border_width_ratio": 0.045
+ },
+ "min_touch_target": 44,
+ "durations_ms": {
+  "flip_card": 350,
+  "place_marker": 250,
+  "steal_swap": 600,
+  "answer_bubble": 1200,
+  "peek_look": 3000,
+  "peek_look_solo": 4000,
+  "double_knot_reaction": 10000,
+  "deal_between_cards": 80,
+  "your_turn": 300,
+  "button": 100,
+  "selection": 150,
+  "pair_success": 1200,
+  "pair_fail": 500,
+  "turn_skipped": 300,
+  "steal_announce": 700,
+  "double_knot": 700,
+  "victory": 1000,
+  "defeat": 600,
+  "shown_card": 4000,
+  "opponent_action": 2500,
+  "turn": 30000
+ }
+}

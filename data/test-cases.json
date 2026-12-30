@@ -1,0 +1,1172 @@
+{
+ "answers": [
+  {
+   "sock": "stripes",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "stripes",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "stripes",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "stripes",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "stripes",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "flowers",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "flowers",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "flowers",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "flowers",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "flowers",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "night",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "night",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "night",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "night",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "night",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "snack",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "snack",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "snack",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "snack",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "snack",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "sport",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "sport",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "sport",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "sport",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "sport",
+   "family": "sport",
+   "expected": "yes"
+  },
+  {
+   "sock": "wildcard",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "wildcard",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "wildcard",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "wildcard",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "wildcard",
+   "family": "sport",
+   "expected": "yes"
+  },
+  {
+   "sock": "holes",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "holes",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "holes",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "holes",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "holes",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-flowers",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-flowers",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-flowers",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-flowers",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-flowers",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-night",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-night",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-night",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-night",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-night",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-snack",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-snack",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-snack",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-snack",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-snack",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-sport",
+   "family": "stripes",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-stripes-sport",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-sport",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-sport",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-stripes-sport",
+   "family": "sport",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-night",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-night",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-night",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-night",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-night",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-snack",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-snack",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-snack",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-snack",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-snack",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-sport",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-sport",
+   "family": "flowers",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-flowers-sport",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-sport",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-flowers-sport",
+   "family": "sport",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-night-snack",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-snack",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-snack",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-night-snack",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-night-snack",
+   "family": "sport",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-sport",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-sport",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-sport",
+   "family": "night",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-night-sport",
+   "family": "snack",
+   "expected": "no"
+  },
+  {
+   "sock": "double-night-sport",
+   "family": "sport",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-snack-sport",
+   "family": "stripes",
+   "expected": "no"
+  },
+  {
+   "sock": "double-snack-sport",
+   "family": "flowers",
+   "expected": "no"
+  },
+  {
+   "sock": "double-snack-sport",
+   "family": "night",
+   "expected": "no"
+  },
+  {
+   "sock": "double-snack-sport",
+   "family": "snack",
+   "expected": "yes"
+  },
+  {
+   "sock": "double-snack-sport",
+   "family": "sport",
+   "expected": "yes"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "stripes",
+   "b": "stripes",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "flowers",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "night",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "snack",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "sport",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-stripes-flowers",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "double-stripes-night",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "double-stripes-snack",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "stripes",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "stripes",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "flowers",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "night",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "snack",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "sport",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-stripes-flowers",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "double-stripes-night",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-stripes-snack",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-stripes-sport",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-flowers-night",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "flowers",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "flowers",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "night",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "snack",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "sport",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-stripes-flowers",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-stripes-night",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "double-stripes-snack",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-stripes-sport",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-flowers-night",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "night",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "night",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "snack",
+   "pair": true
+  },
+  {
+   "a": "snack",
+   "b": "sport",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "snack",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-stripes-flowers",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-stripes-night",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-stripes-snack",
+   "pair": true
+  },
+  {
+   "a": "snack",
+   "b": "double-stripes-sport",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "snack",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "snack",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "snack",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "sport",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-stripes-flowers",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-stripes-night",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-stripes-snack",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "sport",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "sport",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "wildcard",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "wildcard",
+   "b": "double-stripes-flowers",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-stripes-night",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-stripes-snack",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-flowers-night",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "wildcard",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "holes",
+   "b": "holes",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-stripes-flowers",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-stripes-night",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-stripes-snack",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-stripes-sport",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "holes",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-stripes-night",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-stripes-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-flowers-night",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-flowers",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-stripes-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-flowers-night",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-night",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-stripes-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-flowers-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-snack",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-flowers-night",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-flowers-snack",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "double-stripes-sport",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-night",
+   "b": "double-flowers-snack",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-night",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-night",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-night",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-night",
+   "b": "double-snack-sport",
+   "pair": false
+  },
+  {
+   "a": "double-flowers-snack",
+   "b": "double-flowers-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-snack",
+   "b": "double-night-snack",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-snack",
+   "b": "double-night-sport",
+   "pair": false
+  },
+  {
+   "a": "double-flowers-snack",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-sport",
+   "b": "double-night-snack",
+   "pair": false
+  },
+  {
+   "a": "double-flowers-sport",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "double-flowers-sport",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "double-night-snack",
+   "b": "double-night-sport",
+   "pair": true
+  },
+  {
+   "a": "double-night-snack",
+   "b": "double-snack-sport",
+   "pair": true
+  },
+  {
+   "a": "double-night-sport",
+   "b": "double-snack-sport",
+   "pair": true
+  }
+ ],
+ "skip_turns": [
+  {
+   "mistake": 1,
+   "turns": 2
+  },
+  {
+   "mistake": 2,
+   "turns": 3
+  },
+  {
+   "mistake": 3,
+   "turns": 4
+  },
+  {
+   "mistake": 4,
+   "turns": 4
+  },
+  {
+   "mistake": 5,
+   "turns": 4
+  },
+  {
+   "mistake": 6,
+   "turns": 4
+  }
+ ]
+}
