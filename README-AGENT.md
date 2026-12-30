@@ -19,7 +19,7 @@ Ce document s'adresse à l'agent (ou au développeur) qui réalisera l'applicati
 
 ## 2. Le matériel
 
-Données exactes dans `data/cards.json`. Total : 85 cartes.
+Données exactes dans `data/cards.json`. Total : 97 cartes.
 
 | Cartes | Nombre | Détail |
 |---|---|---|
@@ -27,9 +27,9 @@ Données exactes dans `data/cards.json`. Total : 85 cartes.
 | Passepartout | 3 | appartient aux 5 familles |
 | À trous | 6 | n'appartient à aucune famille |
 | Double face | 10 | une par combinaison de 2 familles |
-| Vol | 21 | carte Action |
-| Double nœud | 9 | carte Action |
-| Courant d'air | 6 | carte Action |
+| Vol | 26 | carte Action |
+| Double nœud | 14 | carte Action |
+| Courant d'air | 8 | carte Action |
 
 Marqueurs : 5 familles, 2 faces (OUI ou NON). Quantité illimitée dans l'application.
 
@@ -43,10 +43,10 @@ Cette seule formule couvre tous les cas : deux Passepartout font une paire, une 
 ## 3. Mise en place
 
 1. Mélanger les 49 chaussettes. En donner 6 à chaque joueur, en ligne, face cachée pour tout le monde.
-2. Écarter les chaussettes restantes. Personne ne les voit et elles ne servent plus. Il n'y a pas de pioche.
+2. Écarter les chaussettes restantes. Personne ne les voit et elles ne servent plus.
 3. Donner à chaque joueur 3 Vols, 1 Double nœud et 1 Courant d'air.
-4. Mélanger 3 Vols et 3 Doubles nœuds. Chaque joueur en reçoit un, en secret : c'est sa 6e carte Action.
-5. Écarter le reste.
+4. Mélanger 18 cartes : 8 Vols, 8 Doubles nœuds et 2 Courants d'air. Chaque joueur en pioche 3, en secret.
+5. Écarter le reste. Il n'y a plus de pioche en cours de partie.
 
 ## 4. Le tour de jeu
 
@@ -76,7 +76,7 @@ On ne peut pas viser une place vide ni une paire déjà posée. On peut voler un
 
 ### Espionner
 
-1. Il joue son Courant d'air et regarde en secret une de ses chaussettes.
+1. Il joue un Courant d'air et regarde en secret une de ses chaussettes.
 2. Il peut ensuite la marquer ou ne rien dire. S'il la marque, le marqueur doit être vrai : l'application ne propose que des marqueurs vrais.
 3. Les autres voient quelle place a été regardée, mais pas le résultat.
 
@@ -247,7 +247,7 @@ Principe qui a bien fonctionné en simulation :
 
 Le niveau se règle avec le seuil : un robot facile propose dès 40 % et oublie des informations.
 
-Repères de ces simulations, entre robots seulement :
+Repères de ces simulations, entre robots seulement, faites avec 6 cartes Action par joueur (la donne est passée à 8 le 30/12/2026, ils ne valent donc plus) :
 
 | Joueurs | Tours par joueur | Vols tentés | Vols contrés |
 |---|---|---|---|
@@ -277,8 +277,8 @@ Ces points décrivent le comportement voulu. Décision de l'auteur : ne pas les 
 
 Les réponses et les paires attendues sont aussi dans `data/test-cases.json`.
 
-- 49 chaussettes et 36 cartes Action au départ, jamais de doublon ni de perte.
-- Chaque joueur a 3 ou 4 Vols, 1 ou 2 Doubles nœuds et 1 Courant d'air.
+- 49 chaussettes et 48 cartes Action au départ, jamais de doublon ni de perte.
+- Chaque joueur a 8 cartes Action : 3 à 6 Vols, 1 à 4 Doubles nœuds et 1 à 3 Courants d'air.
 - Passepartout : OUI aux 5 questions. À trous : NON aux 5 questions. Double face : OUI à 2 questions sur 5.
 - Paires valides : À fleurs + À fleurs, Passepartout + Passepartout, Passepartout + De nuit, À fleurs + Double face À fleurs / De nuit, deux Double face avec une famille commune.
 - Paires refusées : À fleurs + De nuit, À trous + À trous, À trous + Passepartout, deux Double face sans famille commune.

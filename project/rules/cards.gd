@@ -10,6 +10,8 @@ var family_names: Dictionary = {}
 var family_questions: Dictionary = {}
 ## Card id -> card entry of the JSON file.
 var cards: Dictionary = {}
+## Action cards each player draws on top of the starting ones.
+var drawn_per_player := 0
 
 
 func _init() -> void:
@@ -20,6 +22,7 @@ func _init() -> void:
 		family_questions[family["id"]] = family["question"]
 	for card: Dictionary in data["cards"]:
 		cards[card["id"]] = card
+	drawn_per_player = int(data["drawn_per_player"])
 
 
 ## One id per physical sock.

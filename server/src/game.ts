@@ -1,7 +1,7 @@
 // Full game state and rules. The same rules as project/rules/game.gd: change both together.
 // The state is plain data, so a room can save it and sleep.
 
-import { actionIds, answer, cards, families, isPair, sockDeck } from "./cards";
+import { actionIds, answer, cards, drawnPerPlayer, families, isPair, sockDeck } from "./cards";
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 6;
@@ -99,7 +99,9 @@ export function newGame(playerCount: number): Game {
     for (let i = 0; i < cards[id].in_draw!; i++) draw.push(id);
   }
   shuffle(draw);
-  for (const player of players) player.hand[draw.pop()!] += 1;
+  for (const player of players) {
+    for (let i = 0; i < drawnPerPlayer; i++) player.hand[draw.pop()!] += 1;
+  }
   return {
     players,
     current: randomBelow(playerCount),

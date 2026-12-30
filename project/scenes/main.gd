@@ -3,6 +3,7 @@ extends Control
 
 const Audio := preload("res://scenes/components/audio.gd")
 const Online := preload("res://referee/online_referee.gd")
+const Tutorial := preload("res://referee/tutorial_referee.gd")
 const SCREENS := {
 	"home": preload("res://scenes/home.gd"),
 	"rules": preload("res://scenes/rules_screen.gd"),
@@ -12,6 +13,7 @@ const SCREENS := {
 	"online": preload("res://scenes/online_screen.gd"),
 	"lobby": preload("res://scenes/lobby_screen.gd"),
 	"online_table": preload("res://scenes/table.gd"),
+	"tutorial": preload("res://scenes/table.gd"),
 }
 
 var _current: Control
@@ -47,6 +49,8 @@ func show_screen(name: String) -> void:
 		_current.online = online
 	elif name == "online_table":
 		_current.referee = online
+	elif name == "tutorial":
+		_current.referee = Tutorial.new()
 	_current.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_current.go.connect(show_screen, CONNECT_DEFERRED)
 	add_child(_current)

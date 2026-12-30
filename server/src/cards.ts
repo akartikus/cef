@@ -12,6 +12,9 @@ export interface Card {
   in_draw?: number;
 }
 
+/** Action cards each player draws on top of the starting ones. */
+export const drawnPerPlayer: number = data.drawn_per_player;
+
 export const families: string[] = data.families.map((family) => family.id);
 
 export const cards: Record<string, Card> = Object.fromEntries(

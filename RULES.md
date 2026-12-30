@@ -6,8 +6,10 @@ But : être le premier à poser 2 paires.
 Mise en place
 
 Chaque joueur reçoit 6 chaussettes, en ligne devant lui, face cachée pour tout le monde, lui compris.
-Chacun a 3 Vols, 1 Double nœud et 1 Courant d'air, plus une 6e carte secrète : un Vol ou un Double nœud.
-Les cartes restantes sont écartées sans être vues. Il n'y a pas de pioche.
+Chacun reçoit 3 Vols, 1 Double nœud et 1 Courant d'air.
+On mélange 18 cartes : 8 Vols, 8 Doubles nœuds et 2 Courants d'air. Chacun en pioche 3, en secret.
+Au total : 26 Vols, 14 Doubles nœuds et 8 Courants d'air, soit 48 cartes Action et 97 cartes dans le jeu (précision du 30/12/2026).
+Les cartes restantes sont écartées sans être vues. Ensuite, il n'y a plus de pioche.
 
 À ton tour, une seule de ces 4 possibilités
 
@@ -16,7 +18,7 @@ Proposer une paire. Tu montres deux de tes chaussettes aux autres, sans les voir
 OUI : tu poses la paire, visible par tous. Les deux places restent vides.
 NON : elles reviennent à leur place, cachées. Tu passes 2 tours la 1re fois, 3 la 2e, puis 4 à chaque erreur.
 Voler. Tu joues un Vol et tu échanges une de tes chaussettes avec celle d'un adversaire. Personne ne les regarde. Les marqueurs suivent leur chaussette.
-Espionner. Tu joues ton Courant d'air et tu regardes une de tes chaussettes, toi seul. Tu peux la marquer ou te taire, mais le marqueur doit être vrai.
+Espionner. Tu joues un Courant d'air et tu regardes une de tes chaussettes, toi seul. Tu peux la marquer ou te taire, mais le marqueur doit être vrai.
 
 Double nœud : il annule un Vol qui te vise, à tout moment, même quand tu passes ton tour. Les deux cartes sont perdues.
 

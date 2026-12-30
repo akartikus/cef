@@ -2,11 +2,13 @@
 
 ## Étape en cours
 
-Étapes 1 à 5 validées (étape 5 le 30/12/2026). Étape 6 en cours : serveur et jeu en ligne. En local d'abord ; aucune mise en ligne sans accord.
+Étapes 1 à 6 validées (étape 6 le 30/12/2026). Étape 7 : pas de publication pour le moment (30/12/2026) ; on allège et on optimise. Aucune mise en ligne sans accord.
 
-Serveur en local : `cd server && npm run dev` (port 8787, visible sur le Wi-Fi). Adresse utilisée par le jeu : `project/server.json` (`test`, puis `public` après mise en ligne). Rien n'est en ligne.
+Serveur en local : `cd server && npm run dev` (port 8787, visible sur le Wi-Fi). Adresse utilisée par le jeu : `project/server.json` (`test`, puis `public` après mise en ligne). 
 
-Étape 6, en attente d'essai sur deux téléphones : création d'une partie, code, salon, table, reconnexion. Restent à faire après l'essai : mise en ligne (avec accord), adresse `wss://`.
+Étape 6 : l'auteur a essayé la partie en ligne (téléphone et tablette), « tout semble fonctionner » (30/12/2026). L'adresse publique n'est pas créée (avec accord).
+
+Serveur de test en ligne (30/12/2026) : `socks-server-test`, `wss://socks-server-test.sitraka-b65.workers.dev`, mis à jour par `cd server && npm run deploy:test` (avec accord). Pour rejouer en local, remettre `ws://<adresse du PC>:8787` dans `test` de `project/server.json`.
 
 APK de test : `godot --headless --path project --export-debug Android ../build/socks.apk`
 
@@ -41,6 +43,22 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 
 - En ligne : seulement entre amis, pas de robots aux places libres ; le code se copie (pas de menu de partage) (30/12/2026).
 
+## Tutoriel (ajouté le 30/12/2026, à valider)
+
+- « Tutoriel » sur l'accueil : partie guidée contre Léa sur la vraie table, donne et coups écrits d'avance dans `project/referee/tutorial_referee.gd`, textes `tutorial_*` dans `texts-fr.json`. Sans limite de temps, seul le coup demandé est accepté. Une flèche inclinée et un contour corail montrent quoi toucher (`project/images/interface/guide-*.png`, dessinés pour le jeu dans le style des boutons, absents du kit).
+
+## Cartes Action (changement du 30/12/2026)
+
+- Chacun : 3 Vols, 1 Double nœud, 1 Courant d'air, puis 3 cartes piochées dans 8 Vols, 8 Doubles nœuds et 2 Courants d'air (26, 14 et 8 au total ; 97 cartes). Valeurs dans `data/cards.json` (`copies`, `in_draw`, `drawn_per_player`).
+- Serveur de test en ligne mis à jour avec la nouvelle donne (30/12/2026).
+- Les repères de durée de `README-AGENT.md` (simulations) datent de l'ancienne donne.
+
+## Revue des écrans (30/12/2026, à valider)
+
+- Accueil : « Jouer seul » et « Jouer en ligne », puis Tutoriel, Règles et Réglages en boutons ronds en bas. La roue en haut a disparu.
+- Un seul style de bouton principal (crème teinté jaune) ; le niveau des robots se choisit sur des tuiles plates, les boutons dessinés restent pour les actions.
+- Règles sur des panneaux plats ; onglet de l'aide actif en jaune ; « ou rejoins tes amis » en ligne ; la main pleine reste dans la marge.
+
 ## Problèmes connus
 
 - En ligne : ni l'aide ni « Quitter » ne mettent la partie en pause. Si le créateur ferme l'application dans le salon, personne ne peut lancer tant qu'il n'est pas revenu.
@@ -52,14 +70,10 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 - Les maquettes montrent encore les cartes adverses face visible : ne plus les suivre sur ce point.
 - Niveaux des robots dans `data/robots.json` (seuil, oubli, Double nœud) : valeurs à ajuster en jouant. Le niveau difficile n'oublie rien.
 - Durée d'affichage d'une chaussette montrée : 4 s (`shown_card` dans `data/style.json`). Après un Espionner adverse, aucune carte n'est montrée : un message le dit.
-- L'Serveur en local : `cd server && npm run dev` (port 8787, visible sur le Wi-Fi). Adresse utilisée par le jeu : `project/server.json` (`test`, puis `public` après mise en ligne). Rien n'est en ligne.
-
-Étape 6, en attente d'essai sur deux téléphones : création d'une partie, code, salon, table, reconnexion. Restent à faire après l'essai : mise en ligne (avec accord), adresse `wss://`.
-
-APK de test pèse environ 160 Mo : images à alléger avant publication.
+- APK de test : environ 40 Mo, pour les appareils 64 bits seulement (`arm64-v8a` ; le 32 bits est retiré avec l'accord de l'auteur) (30/12/2026, avant : 160 Mo). Dans `project/`, les images inutilisées sont retirées (les originaux restent dans `images/`), les autres sont compressées avec perte (0,9) et certaines réduites (`process/size_limit` des fichiers `.import`, jamais sur les cadres étirés). Une image ajoutée depuis le kit suit la compression par défaut. Le jeu est limité à 60 images par seconde. Le logo Godot au démarrage est retiré. L'écran n'est redessiné que lorsque quelque chose change (`run/low_processor_mode`) : fluidité à confirmer sur appareil.
 - Nom de paquet provisoire `com.example.socksontherun`, à choisir avant publication.
 - Les règles complètes s'ouvrent depuis l'accueil. À la table, le bouton « ? » montre l'aide (cartes de rappel et cartes) et met le jeu en pause ; en ligne, la pause ne sera pas possible (étape 6).
-- Sons et musique provisoires, fabriqués pour le jeu (`sounds/`). Réglages (roue sur l'accueil) : sons, musique, vibrations, animations réduites.
+- Sons et musique provisoires, fabriqués pour le jeu (`sounds/`). Réglages (bouton rond sur l'accueil) : sons, musique, vibrations, animations réduites.
 - À la fermeture, Godot signale que la musique est encore chargée. Sans effet en jeu.
 - À partir de 3 adversaires, les lignes sont plus petites ; un appui sur une ligne l'agrandit (et permet d'y choisir la chaussette à voler).
 - Prénoms ajoutés pour les robots : Zoé, Max, Nina.

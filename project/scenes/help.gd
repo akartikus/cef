@@ -45,10 +45,9 @@ func _draw_page() -> void:
 		card.material = Card.corners()
 	for i in PAGES.size():
 		var id: String = PAGES[i]
-		var tab := Kit.soft_button(self, "help_" + id, Rect2(12 + i * 124, 766 + extra, 118, 64),
-				Kit.text("help_" + id), "", _show_page.bind(id))
-		if id != _page:
-			tab.modulate.a = 0.55
+		Kit.soft_button(self, "help_" + id, Rect2(12 + i * 124, 766 + extra, 118, 64),
+				Kit.text("help_" + id), "", _show_page.bind(id), true,
+				Kit.color("primary") if id == _page else Color.WHITE)
 
 
 func _show_page(id: String) -> void:

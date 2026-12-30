@@ -77,6 +77,20 @@
  "error_too_few": "Il faut au moins 2 joueurs.",
  "error_no_seat": "Cette partie n'existe plus.",
  "error_old_version": "Mets le jeu à jour pour jouer en ligne.",
+ "tutorial": "Tutoriel",
+ "tutorial_ask": "Tu ne vois jamais tes chaussettes. Touche « Demander », ta 1re chaussette, puis « à rayures ».",
+ "tutorial_ask_again": "Léa t'a montré sa chaussette : retiens-la. Demande maintenant si ta 2e est à rayures.",
+ "tutorial_pair": "Deux à rayures ! Touche « Proposer une paire », puis ta 1re et ta 2e chaussette.",
+ "tutorial_block": "Léa veut échanger une chaussette avec toi. Touche « Double nœud ! » pour l'en empêcher.",
+ "tutorial_peek": "Touche ta carte « Courant d'air », à droite, puis ta 3e chaussette pour la regarder.",
+ "tutorial_mark": "Toi seul l'as vue. Marque-la « de nuit » pour t'en souvenir.",
+ "tutorial_steal": "La 1re de Léa est de nuit, tu l'as vue ! Touche « Vol », ta 5e chaussette, puis sa 1re.",
+ "tutorial_win": "Tu as deux chaussettes de nuit, la 3e et la 5e. Propose la paire pour gagner !",
+ "tutorial_wrong": "Pas encore : suis la consigne.",
+ "tutorial_end": "Tu sais jouer : 2 paires et c'est gagné !",
+ "rules_title": "Règles",
+ "or_join": "ou rejoins tes amis",
+ "replay": "Rejouer",
  "turn_hint": "Demande, propose ou joue une carte.",
  "time_up": "Temps écoulé, ton tour est passé.",
  "pair_shown": "{player} propose une paire.",
@@ -93,8 +107,9 @@
    "color": "blue",
    "lines": [
     "Chaque joueur reçoit 6 chaussettes, en ligne devant lui, face cachée pour tout le monde, lui compris.",
-    "Chacun a 3 Vols, 1 Double nœud et 1 Courant d'air, plus une 6e carte secrète : un Vol ou un Double nœud.",
-    "Les cartes restantes sont écartées sans être vues. Il n'y a pas de pioche."
+    "Chacun reçoit 3 Vols, 1 Double nœud et 1 Courant d'air.",
+    "On mélange 18 cartes : 8 Vols, 8 Doubles nœuds et 2 Courants d'air. Chacun en pioche 3, en secret.",
+    "Les cartes restantes sont écartées sans être vues. Ensuite, il n'y a plus de pioche."
    ]
   },
   {
@@ -127,7 +142,7 @@
    "title": "Espionner",
    "color": "blue",
    "lines": [
-    "Tu joues ton Courant d'air et tu regardes une de tes chaussettes, toi seul.",
+    "Tu joues un Courant d'air et tu regardes une de tes chaussettes, toi seul.",
     "Tu peux la marquer ou te taire, mais le marqueur doit être vrai."
    ]
   },

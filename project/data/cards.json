@@ -1,4 +1,5 @@
 {
+ "drawn_per_player": 3,
  "backs": {
   "sock": "images/cards/back-sock.webp",
   "action": "images/cards/back-action.webp"
@@ -266,9 +267,9 @@
    "id": "steal",
    "type": "action",
    "name": "Vol",
-   "copies": 21,
+   "copies": 26,
    "starting_hand": 3,
-   "in_draw": 3,
+   "in_draw": 8,
    "effect": "Échange une de tes chaussettes avec celle d'un adversaire, sans les regarder.",
    "image": "images/cards/steal.webp",
    "character": "images/socks/steal.png"
@@ -277,9 +278,9 @@
    "id": "double-knot",
    "type": "action",
    "name": "Double nœud",
-   "copies": 9,
+   "copies": 14,
    "starting_hand": 1,
-   "in_draw": 3,
+   "in_draw": 8,
    "effect": "Annule un Vol qui te vise. Joue-le à tout moment, même hors de ton tour.",
    "image": "images/cards/double-knot.webp",
    "character": "images/socks/double-knot.png"
@@ -288,9 +289,9 @@
    "id": "draught",
    "type": "action",
    "name": "Courant d'air",
-   "copies": 6,
+   "copies": 8,
    "starting_hand": 1,
-   "in_draw": 0,
+   "in_draw": 2,
    "effect": "Regarde en secret une de tes chaussettes, puis repose-la.",
    "image": "images/cards/draught.webp",
    "character": "images/socks/draught.png"

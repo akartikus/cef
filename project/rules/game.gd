@@ -304,7 +304,8 @@ func _deal(player_count: int) -> void:
 			discarded_actions.append(id)
 	_shuffle(draw)
 	for player in players:
-		player["hand"][draw.pop_back()] += 1
+		for i in catalog.drawn_per_player:
+			player["hand"][draw.pop_back()] += 1
 	discarded_actions.append_array(draw)
 
 

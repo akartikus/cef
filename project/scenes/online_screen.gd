@@ -35,21 +35,22 @@ func _draw_screen(_height: float) -> void:
 		_avatar(AVATARS[i], Rect2(23 + i * 58, 180, 54, 54))
 	Kit.soft_button(content, "create", Rect2(65, 254, 260, 66), Kit.text("create_game"), "",
 			_create, true, Kit.color("primary"))
-	var code_field := _field(Rect2(65, 352, 260, 56), Kit.text("enter_code"), _code, CODE_LENGTH)
+	Kit.label(content, Kit.text("or_join"), Rect2(20, 346, 350, 32), Sheet.size_of("minimum"))
+	var code_field := _field(Rect2(65, 386, 260, 56), Kit.text("enter_code"), _code, CODE_LENGTH)
 	code_field.text_changed.connect(func(value: String) -> void:
 		var caret := code_field.caret_column
 		_code = value.to_upper()
 		code_field.text = _code
 		code_field.caret_column = caret)
-	Kit.soft_button(content, "join", Rect2(65, 420, 260, 66), Kit.text("join_game"), "", _join)
+	Kit.soft_button(content, "join", Rect2(65, 454, 260, 66), Kit.text("join_game"), "", _join)
 	var saved: String = online.saved_code()
 	if not saved.is_empty():
-		Kit.soft_button(content, "resume", Rect2(65, 506, 260, 66), Kit.text("resume_game"), "",
+		Kit.soft_button(content, "resume", Rect2(65, 540, 260, 66), Kit.text("resume_game"), "",
 				func() -> void:
 					_tell(Kit.text("connecting"))
 					online.resume_saved())
 	if not _message.is_empty():
-		Sheet.build(content, "message", Vector2(195, 590),
+		Sheet.build(content, "message", Vector2(195, 624),
 				[{"text": _message, "role": "text"}], "", true)
 
 

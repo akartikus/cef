@@ -24,15 +24,28 @@ func _draw_screen(height: float) -> void:
 			_choose.bind("players", mini(Rules.MAX_PLAYERS, count + 1)))
 	Kit.label(content, Kit.texts["level_title"], Rect2(20, 300 + shift, 350, 40), 24)
 	for i in LEVELS.size():
-		var level := LEVELS[i]
-		var chosen: bool = Settings.read("level") == level
-		var rect := Rect2(75, 355 + i * 84 + shift, 240, 73)
-		var name := "blank-yellow" if chosen else "blank-cream"
-		Kit.button(content, name, rect, Kit.texts["level_" + level], _choose.bind("level", level))
-		Kit.label(content, Kit.texts["level_" + level],
-				Rect2(rect.position, rect.size - Vector2(0, 8)), 24)
-	Kit.button(content, "start", Rect2(65, 660 + shift, 260, 79), "Commencer",
-			go.emit.bind("table"))
+		_level(LEVELS[i], Rect2(16 + i * 122, 352 + shift, 114, 60))
+	Kit.soft_button(content, "start", Rect2(55, 660 + shift, 280, 76), Kit.text("start_game"), "",
+			go.emit.bind("table"), true, Kit.color("primary"))
+
+
+## A choice is a flat tile, lit when chosen: the drawn buttons are kept for actions.
+func _level(level: String, rect: Rect2) -> void:
+	var chosen: bool = Settings.read("level") == level
+	var fill := Kit.color("seat_active" if chosen else "seat")
+	var box := Kit.box(fill, 2 if chosen else 0)
+	var made := Button.new()
+	made.name = "level_" + level
+	made.focus_mode = Control.FOCUS_NONE
+	made.text = Kit.texts["level_" + level]
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		made.add_theme_stylebox_override(state, box)
+	for state: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		made.add_theme_color_override(state, Kit.color("ink"))
+	made.position = rect.position
+	made.size = rect.size
+	made.pressed.connect(_choose.bind("level", level))
+	content.add_child(made)
 
 
 func _choose(key: String, value: Variant) -> void:

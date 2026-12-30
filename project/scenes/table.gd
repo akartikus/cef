@@ -23,6 +23,9 @@ const OWN_TOP := 576.0
 const FAST := 4.0
 ## A timer turns red for its last seconds.
 const LAST_SECONDS := 5.0
+## The arrow of the tutorial: its size, and how much it leans.
+const GUIDE_ARROW_SCALE := 0.23
+const GUIDE_TILT := 0.3
 const BACK := "cards/back-sock.webp"
 const ACTION_ICONS := {"steal": "steal", "double-knot": "double-knot", "draught": "peek"}
 
@@ -115,7 +118,11 @@ func _ready() -> void:
 		referee = Referee.new()
 		add_child(referee)
 	else:
-		referee.notice.connect(_toast)
+		# The online referee lives in main; the tutorial one comes with this table.
+		if referee.get_parent() == null:
+			add_child(referee)
+		if referee.has_signal("notice"):
+			referee.notice.connect(_toast)
 	referee.updated.connect(_on_updated)
 	referee.start(seed_value)
 
@@ -615,8 +622,84 @@ func _send(action: Dictionary) -> void:
 	_message = ""
 	var error: String = referee.send(action)
 	if not error.is_empty():
-		push_warning("Action refused: " + error)
 		_redraw()
+		if _guided():
+			_toast(Kit.text(error))
+		else:
+			push_warning("Action refused: " + error)
+
+
+## True in the tutorial: instructions are shown and nothing is timed.
+func _guided() -> bool:
+	return "GUIDED" in referee
+
+
+func _hint() -> String:
+	return referee.hint() if _guided() and not busy and not view["finished"] else ""
+
+
+# --- Tutorial guide ---
+
+
+## An edge and a bouncing arrow on the thing to touch next.
+func _draw_guide() -> void:
+	if not _guided() or busy or view["finished"] or _quit_asked:
+		return
+	var node := _guide_target()
+	if node == null:
+		return
+	var rect: Rect2 = _content.get_global_transform().affine_inverse() * node.get_global_rect()
+	# Drawn like the rest of the interface: see images/interface/guide-*.png.
+	var ring := Kit.frame(_content, "interface/guide-ring.png", rect.grow(7), 90, 5.0)
+	ring.z_index = 10
+	var arrow := Sprite2D.new()
+	arrow.texture = Kit.texture("interface/guide-arrow.png")
+	arrow.scale = Vector2.ONE * GUIDE_ARROW_SCALE
+	# Leans, and moves, around the tip at the bottom middle of the drawing.
+	arrow.offset = Vector2(0, -arrow.texture.get_height() / 2.0 + 20)
+	arrow.rotation = GUIDE_TILT
+	var tip := Vector2(rect.get_center().x, rect.position.y - 2)
+	arrow.position = tip
+	arrow.z_index = 11
+	_content.add_child(arrow)
+	if not Anim.reduced():
+		var back := tip + Vector2(0, -10).rotated(GUIDE_TILT)
+		var tween := arrow.create_tween().set_loops()
+		tween.tween_property(arrow, "position", back, 0.4).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(arrow, "position", tip, 0.4).set_trans(Tween.TRANS_SINE)
+
+
+## The next touch towards the move the tutorial asks for.
+func _guide_target() -> Control:
+	var asked: Dictionary = referee.asked()
+	if asked.is_empty():
+		return null
+	var me: int = view["me"]
+	match asked["type"]:
+		"answer_steal":
+			return _find("double_knot")
+		"mark":
+			return _find("family-" + asked["family"])
+	# The button or card that starts this move, or "Annuler" after another one.
+	var wanted: String = "pair" if asked["type"] == "propose_pair" else asked["type"]
+	if mode != wanted:
+		if not mode.is_empty():
+			return _find("cancel")
+		var starts: Dictionary = {"ask": "ask", "pair": "pair", "steal": "hand_steal",
+				"peek": "hand_draught"}
+		return _find(starts[wanted])
+	for key: String in ["slot", "other_slot"]:
+		if asked.has(key) and not asked[key] in own_slots:
+			return _cards[Vector2i(me, asked[key])]
+	if wanted == "ask":
+		return _find("family-" + asked["family"])
+	if wanted == "steal":
+		return _cards[Vector2i(asked["target"], asked["target_slot"])]
+	return null
+
+
+func _find(node_name: String) -> Control:
+	return _content.find_child(node_name, true, false)
 
 
 # --- Drawing ---
@@ -643,6 +726,7 @@ func _redraw() -> void:
 	_draw_middle()
 	_draw_bottom()
 	_draw_overlays()
+	_draw_guide()
 
 
 ## Top of a bottom element, and of a middle element, on this screen.
@@ -658,7 +742,8 @@ func _draw_top() -> void:
 	Kit.button(_content, "round-menu", Rect2(10, 8, 44, 47), "Menu", func() -> void:
 		_quit_asked = true
 		_redraw())
-	if view["finished"] or not view["theft"].is_empty() or view["current"] != view["me"]:
+	if view["finished"] or not view["theft"].is_empty() or view["current"] != view["me"] \
+			or _guided():
 		return
 	_turn_bar = TextureProgressBar.new()
 	_turn_bar.texture_under = Kit.texture("interface/timer.png")
@@ -956,6 +1041,13 @@ func _draw_middle() -> void:
 			_center_text(Kit.text("turn_of",
 					{"player": referee.seats()[_actor]["name"]}), _center(-30))
 		return
+	var hint := _hint()
+	if not hint.is_empty():
+		Sheet.build(_content, "message", Vector2(DESIGN.x / 2.0, _opponents_bottom() + 8),
+				[{"text": hint, "role": "text"}], "", true)
+		if marking() or (my_turn() and mode == "ask"):
+			_draw_families()
+		return
 	if marking():
 		_center_text(Kit.text("peek_mark"), _center(-70))
 		_draw_families()
@@ -1052,14 +1144,15 @@ func _draw_bottom() -> void:
 ## leaves the hand. A tap on a Steal or on the Draught plays it.
 func _draw_hand(hand: Dictionary) -> void:
 	const CARD := Vector2(60, 84)
-	const OVERLAP := 13.0
+	const OVERLAP := 11.0
 	const GAP := 8.0
 	var kinds: Array = ACTION_ICONS.keys().filter(
 			func(id: String) -> bool: return hand[id] > 0)
 	var width := -GAP
 	for id: String in kinds:
 		width += CARD.x + (hand[id] - 1) * OVERLAP + GAP
-	var x := 258.0 - width / 2.0
+	# Centred beside the buttons, but never past the margin of a full hand.
+	var x := minf(258.0 - width / 2.0, 382.0 - width)
 	for id: String in kinds:
 		var action: String = ACTION_ICONS[id]
 		var group := Rect2(x, _low(752), CARD.x + (hand[id] - 1) * OVERLAP, CARD.y)
@@ -1264,14 +1357,16 @@ func _draw_alert(theft: Dictionary) -> void:
 		{"node": sock, "size": sock.size},
 		{"text": Kit.text("steal_alert",
 				{"player": referee.seats()[theft["thief"]]["name"]}), "role": "title"},
-		{"text": detail, "role": "text"},
+		{"text": _hint() if _guided() else detail, "role": "text"},
 		{"node": card, "size": card.size},
 		{"button": "double_knot", "label": "Double nœud !", "press": block,
 				"primary": true, "enabled": can_block},
 		{"button": "allow", "label": "Laisser faire",
 				"press": _send.bind({"type": "answer_steal", "choice": "allow"})},
-		{"node": _countdown, "size": Vector2(224, 28)},
-	])
+	] + ([] if _guided() else [{"node": _countdown, "size": Vector2(224, 28)}]))
+	if _guided():
+		_countdown.free()
+		_countdown = null
 
 
 ## End screen: banner, the winning pairs face up, then replay or leave.
@@ -1298,6 +1393,8 @@ func _draw_end() -> void:
 		value = Kit.text("lost", {"player": referee.seats()[shown]["name"]})
 	if view["blocked"]:
 		value = Kit.text("deadlock")
+	if _guided():
+		value = Kit.text("tutorial_end")
 	_large.append(Kit.image(_content, "interface/banner-%s.png" % banner,
 			Rect2(25, _mid(70), 340, 92)))
 	Kit.label(_content, value, Rect2(30, _mid(180), 330, 60),
@@ -1314,8 +1411,8 @@ func _draw_end() -> void:
 			_large.append(card)
 	# Online, only the creator of the game starts another one.
 	if referee.pausable or referee.host:
-		Kit.button(_content, "replay", Rect2(65, _mid(625), 260, 74), "Rejouer",
-				func() -> void: referee.start())
+		Kit.soft_button(_content, "replay", Rect2(65, _mid(625), 260, 74), Kit.text("replay"), "",
+				func() -> void: referee.start(), true, Kit.color("primary"))
 	else:
 		Kit.label(_content, Kit.text("waiting_host"), Rect2(40, _mid(625), 310, 74),
 				Sheet.size_of("text"))

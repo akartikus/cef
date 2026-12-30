@@ -30,13 +30,10 @@ func _draw_screen(height: float) -> void:
 				TEXT_WIDTH, TEXT_SIZE).y
 		# The measure ignores the space the label leaves between lines.
 		text_height += text_height / font.get_height(TEXT_SIZE) * 3.0 + 8.0
-		# The large panel is deformed when it is small.
-		var panel := "panel" if text_height > 110.0 else "label-cream"
-		Kit.frame(page, "interface/%s.png" % panel, Rect2(12, y + 22, 366, text_height + 70),
-				90 if panel == "panel" else 80, 4.0)
-		Kit.frame(page, "interface/label-cream.png", Rect2(70, y, 250, 46), 80, 4.0)
-		Kit.label(page, part["title"], Rect2(70, y + 2, 250, 44), 24)
-		Kit.label(page, value, Rect2(37, y + 58, TEXT_WIDTH, text_height), TEXT_SIZE,
+		Kit.panel(page, Rect2(12, y, 366, text_height + 68), Kit.color("seat"))
+		Kit.label(page, part["title"], Rect2(28, y + 10, 334, 36), 24,
 				HORIZONTAL_ALIGNMENT_LEFT)
-		y += text_height + 104.0
+		Kit.label(page, value, Rect2(28, y + 52, TEXT_WIDTH + 18, text_height), TEXT_SIZE,
+				HORIZONTAL_ALIGNMENT_LEFT)
+		y += text_height + 80.0
 	page.custom_minimum_size = Vector2(390, y + 20.0)
