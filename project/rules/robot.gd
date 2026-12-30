@@ -87,9 +87,9 @@ func choose(view: Dictionary) -> Dictionary:
 	if not theft.is_empty():
 		if theft["target"] != me:
 			return {}
-		var block: bool = mine["hand"]["double-knot"] > 0 \
+		var block: bool = mine["hand"]["antitheft"] > 0 \
 				and (known.has(Vector2i(me, theft["target_slot"])) or rng.randf() < block_chance)
-		return {"type": "answer_steal", "choice": "double_knot" if block else "allow"}
+		return {"type": "answer_steal", "choice": "antitheft" if block else "allow"}
 	if view["current"] != me:
 		return {}
 	if not view["peek"].is_empty():
@@ -106,7 +106,7 @@ func choose(view: Dictionary) -> Dictionary:
 		if theft_choice["chance"] >= threshold:
 			return theft_choice["action"]
 
-	if mine["hand"]["draught"] > 0:
+	if mine["hand"]["wink"] > 0:
 		var unsure := _most_uncertain(chances)
 		if unsure >= 0:
 			return {"type": "peek", "slot": unsure}

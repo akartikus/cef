@@ -95,7 +95,7 @@ La liste, les durées et les règles de secret sont dans la partie 9 du document
 
 - Ils tournent sur le téléphone, dans `robot.gd`, avec une vue filtrée comme seule entrée.
 - Attendre 0,8 à 1,5 seconde avant leur action, pour qu'on puisse suivre.
-- Pour un Double nœud, attendre toujours une durée du même ordre, que le robot en ait un ou non.
+- Pour un Antivol, attendre toujours une durée du même ordre, que le robot en ait un ou non.
 - Si le calcul ralentit l'image, le faire dans un `WorkerThreadPool`.
 
 ## 7. Le serveur Cloudflare
@@ -122,7 +122,7 @@ Format JSON. Chaque message a un champ `type` et un numéro de version du protoc
 | `ask` | place 0 à 5, famille |
 | `propose_pair` | deux places |
 | `steal` | ma place, joueur visé, sa place |
-| `answer_steal` | `double_knot` ou `allow` |
+| `answer_steal` | `antitheft` ou `allow` |
 | `peek` | place |
 | `mark` | famille, ou rien |
 | `rejoin` | jeton du joueur, pour se reconnecter |
@@ -131,7 +131,7 @@ Format JSON. Chaque message a un champ `type` et un numéro de version du protoc
 |---|---|
 | `view` | tout ce que ce joueur a le droit de voir, et à qui de jouer |
 | `event` | ce qui vient de se passer, pour l'animation |
-| `steal_received` | envoyé à la cible seulement : qui, quelles places, heure limite, Double nœud disponible ou non |
+| `steal_received` | envoyé à la cible seulement : qui, quelles places, heure limite, Antivol disponible ou non |
 | `card_seen` | envoyé à l'espion seulement |
 | `error` | code court et texte à afficher |
 

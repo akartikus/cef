@@ -25,7 +25,7 @@ const SCRIPT := [
 	{"by": OPPONENT,
 			"action": {"type": "steal", "slot": 3, "target": HUMAN, "target_slot": 5}},
 	{"by": HUMAN, "hint": "tutorial_block",
-			"action": {"type": "answer_steal", "choice": "double_knot"}},
+			"action": {"type": "answer_steal", "choice": "antitheft"}},
 	{"by": HUMAN, "hint": "tutorial_peek", "action": {"type": "peek", "slot": 2}},
 	{"by": HUMAN, "hint": "tutorial_mark", "action": {"type": "mark", "family": "night"}},
 	{"by": OPPONENT, "action": {"type": "ask", "slot": 2, "family": "flowers"}},

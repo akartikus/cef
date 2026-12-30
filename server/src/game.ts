@@ -11,8 +11,8 @@ const PAIRS_TO_WIN = 2;
 const PENALTIES = [2, 3, 4];
 
 const STEAL = "steal";
-const DOUBLE_KNOT = "double-knot";
-const DRAUGHT = "draught";
+const ANTITHEFT = "antitheft";
+const WINK = "wink";
 /** Value of "to" for an event that every player receives. */
 const EVERYONE = -1;
 
@@ -268,7 +268,7 @@ function steal(
   // Only the target learns whether it can block. Everyone else always waits.
   emit(
     events,
-    { kind: "steal_received", can_block: game.players[target].hand[DOUBLE_KNOT] > 0 },
+    { kind: "steal_received", can_block: game.players[target].hand[ANTITHEFT] > 0 },
     target,
   );
   return "";
@@ -276,9 +276,9 @@ function steal(
 
 function answerTheft(game: Game, choice: string, events: GameEvent[]): string {
   const theft = game.theft!;
-  if (choice === "double_knot") {
-    if (game.players[theft.target].hand[DOUBLE_KNOT] <= 0) return "no_card";
-    spend(game, theft.target, DOUBLE_KNOT);
+  if (choice === "antitheft") {
+    if (game.players[theft.target].hand[ANTITHEFT] <= 0) return "no_card";
+    spend(game, theft.target, ANTITHEFT);
     emit(events, { kind: "steal_cancelled", thief: theft.thief, target: theft.target });
   } else if (choice === "allow") {
     const thiefSlots = game.players[theft.thief].slots;
@@ -298,9 +298,9 @@ function answerTheft(game: Game, choice: string, events: GameEvent[]): string {
 
 function peek(game: Game, slot: number, events: GameEvent[]): string {
   const current = game.current;
-  if (game.players[current].hand[DRAUGHT] <= 0) return "no_card";
+  if (game.players[current].hand[WINK] <= 0) return "no_card";
   if (!hasSock(game, current, slot)) return "empty_slot";
-  spend(game, current, DRAUGHT);
+  spend(game, current, WINK);
   game.peekSlot = slot;
   emit(events, { kind: "peek", player: current, slot });
   emit(

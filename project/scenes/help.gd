@@ -7,7 +7,7 @@ const Card := preload("res://scenes/components/card.gd")
 const Cards := preload("res://rules/cards.gd")
 
 const PAGES := ["pairs", "turn", "cards"]
-const ACTIONS := ["steal", "double-knot", "draught"]
+const ACTIONS := ["steal", "antitheft", "wink"]
 ## One double-sided sock stands for all of them.
 const SOCKS := ["stripes", "flowers", "night", "snack", "sport", "wildcard", "holes",
 		"double-stripes-flowers"]

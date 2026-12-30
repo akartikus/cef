@@ -21,7 +21,7 @@ const SEATS: Array[Dictionary] = [
 	{"name": "Max", "avatar": "stripes"},
 	{"name": "Nina", "avatar": "double-knot"},
 ]
-## A robot waits this long, with or without a Double knot.
+## A robot waits this long, with or without an Antitheft card.
 const ROBOT_DELAY_MIN := 0.8
 const ROBOT_DELAY_MAX := 1.5
 
@@ -97,7 +97,7 @@ func resume() -> void:
 		_wait(_rng.randf_range(ROBOT_DELAY_MIN, ROBOT_DELAY_MAX), _play_robot.bind(actor))
 	elif not _game.theft.is_empty():
 		# No answer in time: let it happen.
-		var limit: int = _style_duration("double_knot_reaction")
+		var limit: int = _style_duration("antitheft_reaction")
 		_wait(limit / 1000.0, func() -> void: send({"type": "answer_steal", "choice": "allow"}))
 	else:
 		_wait(_turn_left, _expire_turn)

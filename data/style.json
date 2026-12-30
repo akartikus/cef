@@ -26,14 +26,14 @@
    "pair": "#B2E2BC",
    "steal": "#F6B0A5",
    "peek": "#B4D9F7",
-   "double-knot": "#97DFD1"
+   "antitheft": "#97DFD1"
   },
   "action_strong": {
    "ask": "#7A45E0",
    "pair": "#2E9E55",
    "steal": "#E2412B",
    "peek": "#2F7FD0",
-   "double-knot": "#1F9E8A"
+   "antitheft": "#1F9E8A"
   },
   "family_bg": {
    "stripes": "#F9CBD6",
@@ -56,7 +56,7 @@
   "answer_bubble": 1200,
   "peek_look": 3000,
   "peek_look_solo": 4000,
-  "double_knot_reaction": 10000,
+  "antitheft_reaction": 10000,
   "deal_between_cards": 80,
   "your_turn": 300,
   "button": 100,
@@ -65,7 +65,7 @@
   "pair_fail": 500,
   "turn_skipped": 300,
   "steal_announce": 700,
-  "double_knot": 700,
+  "antitheft": 700,
   "victory": 1000,
   "defeat": 600,
   "shown_card": 4000,

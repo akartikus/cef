@@ -11,7 +11,7 @@ import { buildView, eventsFor } from "./view";
 
 const PROTOCOL = 1;
 const TURN_MS = style.durations_ms.turn;
-const THEFT_MS = style.durations_ms.double_knot_reaction;
+const THEFT_MS = style.durations_ms.antitheft_reaction;
 /** The longest a phone may take to show what happened before its clock starts anyway. */
 const GRACE_MS = 12_000;
 const ENDED_MS = 60 * 60 * 1000;

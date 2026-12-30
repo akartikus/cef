@@ -15,8 +15,8 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 ## Décisions de l'auteur (29/12/2026)
 
 - Qui commence : tirage au sort.
-- Double nœud : 10 secondes, puis « Laisser faire ».
-- Cible sans Double nœud : les autres voient la même attente courte.
+- Antivol : 10 secondes, puis « Laisser faire ».
+- Cible sans Antivol : les autres voient la même attente courte.
 - Temps par tour : 30 secondes, en ligne comme en local ; à la fin, le tour est passé (30/12/2026).
 - Demande ou Vol adverse mis en évidence : chaussettes agrandies et entourées, flèche pour le Vol, titre au milieu (30/12/2026).
 - Blocage : plus aucune paire possible dans aucune ligne, et plus aucun Vol en main.
@@ -35,7 +35,7 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 - Table allégée à la demande de l'auteur : fond crème, boutons neutres sur une ligne, plus de rangée de cartes Action (leur nombre est sur les boutons et à côté du prénom), messages au milieu.
 
 - Une couleur par action, partout (bouton, message, contour, flèche) : `colors.action` et `colors.action_strong` dans `data/style.json`. Jaune : toi, ton tour, ta sélection. Crème : neutre (30/12/2026).
-- Les cartes Action sont une main de cartes en bas à droite, comme à table : toucher un Vol ou le Courant d'air le joue ; une carte jouée quitte la main. « Demander » et « Proposer une paire » restent des boutons (30/12/2026).
+- Les cartes Action sont une main de cartes en bas à droite, comme à table : toucher un Vol ou le Clin d'œil le joue ; une carte jouée quitte la main. « Demander » et « Proposer une paire » restent des boutons (30/12/2026).
 
 - Revue d'ergonomie (30/12/2026) : nombre de cartes en main à côté de chaque adversaire ; « Quitter » pose la question et met la partie en pause ; « Jouer seul » en tête de l'accueil ; message quand une carte ne peut pas être jouée.
 
@@ -49,7 +49,7 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 
 ## Cartes Action (changement du 30/12/2026)
 
-- Chacun : 3 Vols, 1 Double nœud, 1 Courant d'air, puis 3 cartes piochées dans 8 Vols, 8 Doubles nœuds et 2 Courants d'air (26, 14 et 8 au total ; 97 cartes). Valeurs dans `data/cards.json` (`copies`, `in_draw`, `drawn_per_player`).
+- Chacun : 3 Vols, 1 Antivol, 1 Clin d'œil, puis 3 cartes piochées dans 8 Vols, 8 Antivols et 2 Clins d'œil (26, 14 et 8 au total ; 97 cartes). Valeurs dans `data/cards.json` (`copies`, `in_draw`, `drawn_per_player`).
 - Serveur de test en ligne mis à jour avec la nouvelle donne (30/12/2026).
 - Les repères de durée de `README-AGENT.md` (simulations) datent de l'ancienne donne.
 
@@ -68,6 +68,16 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 
 - Messages : lignes équilibrées, sans mot seul en fin (`sheet.gd`). « Cartes jouées » dégagé des chaussettes en surbrillance, marges égales dans les règles et l'aide, ligne agrandie sans vide en bas.
 
+## Cartes Action redessinées (30/12/2026)
+
+- Double nœud devient Antivol, Courant d'air devient Clin d'œil (textes, règles, code : `antitheft`, `wink`). Images découpées dans `images/cards/cartes-action.png`, icône cadenas tirée de la nouvelle carte.
+- L'avatar chaussette `double-knot` garde son nom : ce n'est pas la carte.
+- Le serveur de test doit être remis en ligne avant de rejouer en ligne avec cette version.
+
+## Consignes du tutoriel en images (30/12/2026)
+
+- Chaque consigne : une phrase courte, puis les touches à faire en images, numérotées par leur ordre (bouton ou carte dans sa couleur, place sur une mini-ligne, famille illustrée). L'étape en cours est surlignée (`components/tutorial_steps.gd`).
+
 ## Problèmes connus
 
 - En ligne : ni l'aide ni « Quitter » ne mettent la partie en pause. Si le créateur ferme l'application dans le salon, personne ne peut lancer tant qu'il n'est pas revenu.
@@ -77,7 +87,7 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 - Les petits boutons ont leur propre dessin (`project/images/buttons/*-narrow.png`, absent du kit) : découper le grand dessin laissait une ligne blanche sur le téléphone.
 - Essayé sur un seul téléphone (Samsung SM-S931B) : l'auteur n'a rien signalé. Autres tailles d'écran non essayées sur appareil.
 - Les maquettes montrent encore les cartes adverses face visible : ne plus les suivre sur ce point.
-- Niveaux des robots dans `data/robots.json` (seuil, oubli, Double nœud) : valeurs à ajuster en jouant. Le niveau difficile n'oublie rien.
+- Niveaux des robots dans `data/robots.json` (seuil, oubli, Antivol) : valeurs à ajuster en jouant. Le niveau difficile n'oublie rien.
 - Durée d'affichage d'une chaussette montrée : 4 s (`shown_card` dans `data/style.json`). Après un Espionner adverse, aucune carte n'est montrée : un message le dit.
 - APK de test : environ 40 Mo, pour les appareils 64 bits seulement (`arm64-v8a` ; le 32 bits est retiré avec l'accord de l'auteur) (30/12/2026, avant : 160 Mo). Dans `project/`, les images inutilisées sont retirées (les originaux restent dans `images/`), les autres sont compressées avec perte (0,9) et certaines réduites (`process/size_limit` des fichiers `.import`, jamais sur les cadres étirés). Une image ajoutée depuis le kit suit la compression par défaut. Le jeu est limité à 60 images par seconde. Le logo Godot au démarrage est retiré. L'écran n'est redessiné que lorsque quelque chose change (`run/low_processor_mode`) : fluidité à confirmer sur appareil.
 - Nom de paquet provisoire `com.example.socksontherun`, à choisir avant publication.

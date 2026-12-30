@@ -11,6 +11,7 @@ const Card := preload("res://scenes/components/card.gd")
 const Cards := preload("res://rules/cards.gd")
 const Referee := preload("res://referee/local_referee.gd")
 const Sheet := preload("res://scenes/components/sheet.gd")
+const TutorialSteps := preload("res://scenes/components/tutorial_steps.gd")
 const Help := preload("res://scenes/help.gd")
 
 ## Width and smallest height of the layout, in points.
@@ -27,7 +28,7 @@ const LAST_SECONDS := 5.0
 const GUIDE_ARROW_SCALE := 0.23
 const GUIDE_TILT := 0.3
 const BACK := "cards/back-sock.webp"
-const ACTION_ICONS := {"steal": "steal", "double-knot": "double-knot", "draught": "peek"}
+const ACTION_ICONS := {"steal": "steal", "antitheft": "antitheft", "wink": "peek"}
 
 ## Sent with "home" to leave the table.
 signal go(screen: String)
@@ -199,7 +200,7 @@ func _input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if _countdown != null and is_instance_valid(_countdown):
 		var seconds := theft_seconds_left()
-		_countdown.value = seconds / Kit.seconds("double_knot_reaction")
+		_countdown.value = seconds / Kit.seconds("antitheft_reaction")
 		_countdown.tint_progress = _timer_tint(seconds)
 	if _turn_bar != null and is_instance_valid(_turn_bar):
 		var left: float = referee.turn_seconds_left()
@@ -261,7 +262,7 @@ func _on_updated(new_view: Dictionary, events: Array) -> void:
 	var theft: Dictionary = view["theft"]
 	if not theft.is_empty() and theft["target"] == view["me"]:
 		_theft_end = Time.get_ticks_msec() \
-				+ int(Kit.seconds("double_knot_reaction") * 1000.0 / referee.speed)
+				+ int(Kit.seconds("antitheft_reaction") * 1000.0 / referee.speed)
 	_redraw()
 	_animate_rest()
 	referee.resume()
@@ -403,7 +404,7 @@ func _animate(event: Dictionary) -> void:
 			_swap(Vector2i(event["thief"], event["thief_slot"]),
 					Vector2i(event["target"], event["target_slot"]))
 		"steal_cancelled":
-			Audio.play("double-knot")
+			Audio.play("antitheft")
 			_block_theft()
 		"peek":
 			if event["player"] != view["me"]:
@@ -474,16 +475,16 @@ func _run_across() -> void:
 	Anim.slide(sock, Vector2(-170, sock.position.y), Kit.seconds("steal_announce"), 0.0, false)
 
 
-## A knot falls on the Steal card, which shakes and leaves.
+## A padlock falls on the Steal card, which shakes and leaves.
 func _block_theft() -> void:
 	var card := Kit.image(_content, "cards/steal.webp", Rect2(140, _mid(330), 110, 154))
 	card.material = Card.corners()
 	card.z_index = 8
-	var knot := Kit.image(_content, "icons/double-knot.png", Rect2(155, _mid(365), 80, 80))
-	knot.z_index = 9
-	var part := Kit.seconds("double_knot") / 2.0
-	Anim.slide(knot, knot.position - Vector2(0, 220), part)
-	for node: Control in [card, knot]:
+	var lock := Kit.image(_content, "icons/antitheft.png", Rect2(155, _mid(365), 80, 80))
+	lock.z_index = 9
+	var part := Kit.seconds("antitheft") / 2.0
+	Anim.slide(lock, lock.position - Vector2(0, 220), part)
+	for node: Control in [card, lock]:
 		Anim.shake(node, part / 2.0, part)
 		var tween := node.create_tween()
 		tween.tween_interval(part * 1.8)
@@ -641,6 +642,73 @@ func _hint() -> String:
 # --- Tutorial guide ---
 
 
+## The touches of the move asked for, as pictures (components/tutorial_steps.gd).
+func _tutorial_steps() -> Control:
+	var asked: Dictionary = referee.asked()
+	var type: String = asked["type"]
+	var me: int = view["me"]
+	var wanted: String = "pair" if type == "propose_pair" else type
+	var steps: Array = []
+	var done: Array[bool] = []
+	if type == "mark":
+		steps.append(_family_step(asked["family"]))
+		done.append(false)
+	elif type == "peek":
+		steps.append({"kind": "card", "image": "cards/wink.webp",
+				"caption": catalog.cards["wink"]["name"]})
+		done.append(mode == wanted)
+	elif type == "steal":
+		steps.append({"kind": "card", "image": "cards/steal.webp",
+				"caption": catalog.cards["steal"]["name"]})
+		done.append(mode == wanted)
+	else:
+		steps.append({"kind": "button", "color": Kit.color_of("action", wanted),
+				"label": "Demander" if type == "ask" else "Proposer\nune paire",
+				"caption": ""})
+		done.append(mode == wanted)
+	if asked.has("slot") and type != "mark":
+		var places: Array = [asked["slot"]]
+		var named := Kit.text("tutorial_your", {"n": _nth(asked["slot"])})
+		var chosen: bool = asked["slot"] in own_slots
+		if asked.has("other_slot"):
+			places.append(asked["other_slot"])
+			named = Kit.text("tutorial_your_two",
+					{"n": _nth(asked["slot"]), "m": _nth(asked["other_slot"])})
+			chosen = chosen and asked["other_slot"] in own_slots
+		steps.append(_socks_step(me, places, named, wanted))
+		done.append(mode == wanted and chosen)
+	if type == "ask":
+		steps.append(_family_step(asked["family"]))
+		done.append(false)
+	elif type == "steal":
+		var other: String = referee.seats()[asked["target"]]["name"]
+		steps.append(_socks_step(asked["target"], [asked["target_slot"]],
+				Kit.text("tutorial_their", {"n": _nth(asked["target_slot"]),
+				"player": other}), wanted))
+		done.append(false)
+	var current := done.find(false)
+	return TutorialSteps.build(steps, steps.size() if current < 0 else current)
+
+
+func _socks_step(player: int, places: Array, caption: String, action: String) -> Dictionary:
+	return {"kind": "socks", "avatar": referee.seats()[player]["avatar"], "places": places,
+			"count": view["players"][player]["slots"].size(), "caption": caption,
+			"color": _action_color(action)}
+
+
+func _family_step(id: String) -> Dictionary:
+	return {"kind": "family", "image": "buttons/family-%s-normal.png" % id}
+
+
+func _action_color(action: String) -> Color:
+	return Kit.color_of("action_strong", action)
+
+
+## "1re", "2e"... for the place of a sock, counted from 0.
+func _nth(slot: int) -> String:
+	return "1re" if slot == 0 else "%de" % (slot + 1)
+
+
 ## An edge and a bouncing arrow on the thing to touch next.
 func _draw_guide() -> void:
 	if not _guided() or busy or view["finished"] or _quit_asked:
@@ -677,7 +745,7 @@ func _guide_target() -> Control:
 	var me: int = view["me"]
 	match asked["type"]:
 		"answer_steal":
-			return _find("double_knot")
+			return _find("antitheft")
 		"mark":
 			return _find("family-" + asked["family"])
 	# The button or card that starts this move, or "Annuler" after another one.
@@ -686,7 +754,7 @@ func _guide_target() -> Control:
 		if not mode.is_empty():
 			return _find("cancel")
 		var starts: Dictionary = {"ask": "ask", "pair": "pair", "steal": "hand_steal",
-				"peek": "hand_draught"}
+				"peek": "hand_wink"}
 		return _find(starts[wanted])
 	for key: String in ["slot", "other_slot"]:
 		if asked.has(key) and not asked[key] in own_slots:
@@ -1042,8 +1110,13 @@ func _draw_middle() -> void:
 		return
 	var hint := _hint()
 	if not hint.is_empty():
-		Sheet.build(_content, "message", Vector2(DESIGN.x / 2.0, _opponents_bottom() + 8),
-				[{"text": hint, "role": "text"}], "", true)
+		var parts: Array = [{"text": hint, "role": "text"}]
+		# A theft is answered in its alert: there is no row of pictures for it.
+		if referee.asked()["type"] != "answer_steal":
+			var steps := _tutorial_steps()
+			parts.append({"node": steps, "size": steps.size})
+		Sheet.build(_content, "message", Vector2(DESIGN.x / 2.0, _opponents_bottom() + 4),
+				parts, "", true)
 		if marking() or (my_turn() and mode == "ask"):
 			_draw_families()
 		return
@@ -1132,15 +1205,17 @@ func _draw_bottom() -> void:
 	else:
 		var socks: int = mine["slots"].filter(
 				func(slot: Variant) -> bool: return slot != null).size()
+		var ask_tint := Kit.color_of("action", "ask") if _guided() else Color.WHITE
+		var pair_tint := Kit.color_of("action", "pair") if _guided() else Color.WHITE
 		Kit.soft_button(_content, "ask", first, "Demander", "", choose_mode.bind("ask"),
-				my_turn())
+				my_turn(), ask_tint)
 		Kit.soft_button(_content, "pair", second, "Proposer\nune paire", "",
-				choose_mode.bind("pair"), my_turn() and socks >= 2)
+				choose_mode.bind("pair"), my_turn() and socks >= 2, pair_tint)
 	_draw_hand(mine["hand"])
 
 
 ## The action cards held, as on a real table: one small fan per kind. A card played
-## leaves the hand. A tap on a Steal or on the Draught plays it.
+## leaves the hand. A tap on a Steal or on the Wink plays it.
 func _draw_hand(hand: Dictionary) -> void:
 	const CARD := Vector2(60, 84)
 	const OVERLAP := 11.0
@@ -1158,7 +1233,7 @@ func _draw_hand(hand: Dictionary) -> void:
 		var chosen := mode == action and my_turn()
 		if chosen:
 			group.position.y -= 8
-		var playable := id != "double-knot" and my_turn() and not marking()
+		var playable := id != "antitheft" and my_turn() and not marking()
 		var cards: Array[Control] = []
 		for i in int(hand[id]):
 			var card := Kit.image(_content, "cards/%s.webp" % catalog.cards[id]["image"]
@@ -1186,7 +1261,7 @@ func _draw_hand(hand: Dictionary) -> void:
 				for card: Control in cards:
 					Anim.shake(card, Kit.seconds("pair_fail"))
 				if not marking():
-					_toast(Kit.text("knot_hint" if id == "double-knot" else "wait_turn")))
+					_toast(Kit.text("antitheft_hint" if id == "antitheft" else "wait_turn")))
 		x += group.size.x + GAP
 
 
@@ -1221,7 +1296,8 @@ func _edge(card: Control, color: Color, width: int) -> void:
 func _draw_families() -> void:
 	for i in catalog.families.size():
 		var id := catalog.families[i]
-		var rect := Rect2(12 + i * 75, _center(-8), 66, 80)
+		# Lower in the tutorial: its instructions are taller than a message.
+		var rect := Rect2(12 + i * 75, _center(24 if _guided() else -8), 66, 80)
 		if family == id:
 			rect.position.y -= 8
 		Kit.button(_content, "family-" + id, rect, _family_name(id), choose_family.bind(id))
@@ -1323,8 +1399,8 @@ func _draw_alert(theft: Dictionary) -> void:
 	var detail := Kit.text("steal_detail",
 			{"n": theft["thief_slot"] + 1, "m": theft["target_slot"] + 1})
 	detail = detail.replace("Sa 1e ", "Sa 1re ").replace("ta 1e.", "ta 1re.")
-	var can_block: bool = view["players"][view["me"]]["hand"]["double-knot"] > 0
-	var block := _send.bind({"type": "answer_steal", "choice": "double_knot"})
+	var can_block: bool = view["players"][view["me"]]["hand"]["antitheft"] > 0
+	var block := _send.bind({"type": "answer_steal", "choice": "antitheft"})
 
 	var sock := TextureRect.new()
 	sock.texture = Kit.texture("socks/steal.png")
@@ -1333,7 +1409,7 @@ func _draw_alert(theft: Dictionary) -> void:
 	sock.size = Vector2(96, 100)
 
 	var card := TextureRect.new()
-	card.texture = Kit.texture("cards/double-knot.webp")
+	card.texture = Kit.texture("cards/antitheft.webp")
 	card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	card.size = Vector2(90, 126)
@@ -1351,7 +1427,7 @@ func _draw_alert(theft: Dictionary) -> void:
 	_countdown.max_value = 1.0
 	_countdown.step = 0.0
 	_countdown.scale = Vector2.ONE * 0.2
-	_countdown.value = theft_seconds_left() / Kit.seconds("double_knot_reaction")
+	_countdown.value = theft_seconds_left() / Kit.seconds("antitheft_reaction")
 
 	Sheet.build(_content, "dialog", Vector2(DESIGN.x / 2.0, _mid(422)), [
 		{"node": sock, "size": sock.size},
@@ -1359,7 +1435,7 @@ func _draw_alert(theft: Dictionary) -> void:
 				{"player": referee.seats()[theft["thief"]]["name"]}), "role": "title"},
 		{"text": _hint() if _guided() else detail, "role": "text"},
 		{"node": card, "size": card.size},
-		{"button": "double_knot", "label": "Double nœud !", "press": block,
+		{"button": "antitheft", "label": "Antivol !", "press": block,
 				"primary": true, "enabled": can_block},
 		{"button": "allow", "label": "Laisser faire",
 				"press": _send.bind({"type": "answer_steal", "choice": "allow"})},

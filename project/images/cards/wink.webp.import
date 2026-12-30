@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4l7gthm70ybk"
-path="res://.godot/imported/double-knot.webp-8c2acb5fd471d132140c48c38480bd66.ctex"
+uid="uid://ppl15mrfpc3s"
+path="res://.godot/imported/wink.webp-0ff4ac12fa3b91d55f47edb5b55b1e17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/cards/double-knot.webp"
-dest_files=["res://.godot/imported/double-knot.webp-8c2acb5fd471d132140c48c38480bd66.ctex"]
+source_file="res://images/cards/wink.webp"
+dest_files=["res://.godot/imported/wink.webp-0ff4ac12fa3b91d55f47edb5b55b1e17.ctex"]
 
 [params]
 

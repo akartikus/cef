@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwc5276pqeb8k"
-path="res://.godot/imported/double-knot.webp-e124ba0833dfa450ac1c5e700f6436c3.ctex"
+uid="uid://7hp084adkxyt"
+path="res://.godot/imported/antitheft.webp-7e5c2acef87428aad413109db1704c38.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/cards/large/double-knot.webp"
-dest_files=["res://.godot/imported/double-knot.webp-e124ba0833dfa450ac1c5e700f6436c3.ctex"]
+source_file="res://images/cards/large/antitheft.webp"
+dest_files=["res://.godot/imported/antitheft.webp-7e5c2acef87428aad413109db1704c38.ctex"]
 
 [params]
 

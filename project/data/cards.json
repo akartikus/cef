@@ -275,26 +275,24 @@
    "character": "images/socks/steal.png"
   },
   {
-   "id": "double-knot",
+   "id": "antitheft",
    "type": "action",
-   "name": "Double nœud",
+   "name": "Antivol",
    "copies": 14,
    "starting_hand": 1,
    "in_draw": 8,
    "effect": "Annule un Vol qui te vise. Joue-le à tout moment, même hors de ton tour.",
-   "image": "images/cards/double-knot.webp",
-   "character": "images/socks/double-knot.png"
+   "image": "images/cards/antitheft.webp"
   },
   {
-   "id": "draught",
+   "id": "wink",
    "type": "action",
-   "name": "Courant d'air",
+   "name": "Clin d'œil",
    "copies": 8,
    "starting_hand": 1,
    "in_draw": 2,
    "effect": "Regarde en secret une de tes chaussettes, puis repose-la.",
-   "image": "images/cards/draught.webp",
-   "character": "images/socks/draught.png"
+   "image": "images/cards/wink.webp"
   }
  ]
 }

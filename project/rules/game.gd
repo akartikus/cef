@@ -5,8 +5,8 @@ const Cards := preload("res://rules/cards.gd")
 const Reglages := preload("res://rules/rule_values.gd")
 
 const STEAL := "steal"
-const DOUBLE_KNOT := "double-knot"
-const DRAUGHT := "draught"
+const ANTITHEFT := "antitheft"
+const WINK := "wink"
 ## Value of "to" for an event that every player receives.
 const EVERYONE := -1
 
@@ -172,16 +172,16 @@ func _steal(slot: int, target: int, target_slot: int, events: Array[Dictionary])
 	_emit(events, public)
 	# Only the target learns whether it can block. Everyone else always waits.
 	_emit(events, {"kind": "steal_received",
-			"can_block": players[target]["hand"][DOUBLE_KNOT] > 0}, target)
+			"can_block": players[target]["hand"][ANTITHEFT] > 0}, target)
 	return ""
 
 
 func _answer_theft(choice: String, events: Array[Dictionary]) -> String:
 	var target: int = theft["target"]
-	if choice == "double_knot":
-		if players[target]["hand"][DOUBLE_KNOT] <= 0:
+	if choice == "antitheft":
+		if players[target]["hand"][ANTITHEFT] <= 0:
 			return "no_card"
-		_spend(target, DOUBLE_KNOT)
+		_spend(target, ANTITHEFT)
 		_emit(events, {"kind": "steal_cancelled", "thief": theft["thief"], "target": target})
 	elif choice == "allow":
 		var thief_slots: Array = players[theft["thief"]]["slots"]
@@ -201,11 +201,11 @@ func _answer_theft(choice: String, events: Array[Dictionary]) -> String:
 
 
 func _peek(slot: int, events: Array[Dictionary]) -> String:
-	if players[current]["hand"][DRAUGHT] <= 0:
+	if players[current]["hand"][WINK] <= 0:
 		return "no_card"
 	if not _has_sock(current, slot):
 		return "empty_slot"
-	_spend(current, DRAUGHT)
+	_spend(current, WINK)
 	peek_slot = slot
 	_emit(events, {"kind": "peek", "player": current, "slot": slot})
 	_emit(events, {"kind": "card_seen", "slot": slot,

@@ -28,8 +28,8 @@ Données exactes dans `data/cards.json`. Total : 97 cartes.
 | À trous | 6 | n'appartient à aucune famille |
 | Double face | 10 | une par combinaison de 2 familles |
 | Vol | 26 | carte Action |
-| Double nœud | 14 | carte Action |
-| Courant d'air | 8 | carte Action |
+| Antivol | 14 | carte Action |
+| Clin d'œil | 8 | carte Action |
 
 Marqueurs : 5 familles, 2 faces (OUI ou NON). Quantité illimitée dans l'application.
 
@@ -44,8 +44,8 @@ Cette seule formule couvre tous les cas : deux Passepartout font une paire, une 
 
 1. Mélanger les 49 chaussettes. En donner 6 à chaque joueur, en ligne, face cachée pour tout le monde.
 2. Écarter les chaussettes restantes. Personne ne les voit et elles ne servent plus.
-3. Donner à chaque joueur 3 Vols, 1 Double nœud et 1 Courant d'air.
-4. Mélanger 18 cartes : 8 Vols, 8 Doubles nœuds et 2 Courants d'air. Chaque joueur en pioche 3, en secret.
+3. Donner à chaque joueur 3 Vols, 1 Antivol et 1 Clin d'œil.
+4. Mélanger 18 cartes : 8 Vols, 8 Antivols et 2 Clins d'œil. Chaque joueur en pioche 3, en secret.
 5. Écarter le reste. Il n'y a plus de pioche en cours de partie.
 
 ## 4. Le tour de jeu
@@ -69,22 +69,22 @@ Une chaussette peut porter plusieurs marqueurs.
 ### Voler
 
 1. Il joue une carte Vol, choisit une de ses chaussettes et une chaussette d'un adversaire.
-2. L'adversaire visé peut annuler avec un Double nœud (voir plus bas).
+2. L'adversaire visé peut annuler avec un Antivol (voir plus bas).
 3. Sinon, les deux chaussettes échangent leur place, sans que personne les regarde. **Les marqueurs suivent leur chaussette.**
 
 On ne peut pas viser une place vide ni une paire déjà posée. On peut voler un joueur qui passe ses tours.
 
 ### Espionner
 
-1. Il joue un Courant d'air et regarde en secret une de ses chaussettes.
+1. Il joue un Clin d'œil et regarde en secret une de ses chaussettes.
 2. Il peut ensuite la marquer ou ne rien dire. S'il la marque, le marqueur doit être vrai : l'application ne propose que des marqueurs vrais.
 3. Les autres voient quelle place a été regardée, mais pas le résultat.
 
-### Double nœud
+### Antivol
 
 - Ce n'est pas une action de tour. Il se joue uniquement en réponse à un Vol qui te vise, même quand tu passes tes tours.
 - Le Vol est annulé. Les deux cartes sont dépensées et rien ne bouge.
-- On ne peut pas contrer un Double nœud.
+- On ne peut pas contrer un Antivol.
 
 ### Cartes Action utilisées
 
@@ -124,7 +124,7 @@ Les 7 maquettes sont dans `mockups/` (1170 × 2532 px, soit 390 × 844 points). 
 | `3-your-turn` | table de jeu, les 4 boutons d'action |
 | `4-ask` | carte choisie, choix de la famille |
 | `5-answer` | bulle OUI ou NON, marqueur posé |
-| `6-steal` | alerte de Vol, Double nœud ou Laisser faire, temps restant |
+| `6-steal` | alerte de Vol, Antivol ou Laisser faire, temps restant |
 | `7-end` | résultat, les 2 paires, Rejouer, Quitter |
 
 Écrans sans maquette, à composer avec les mêmes éléments :
@@ -199,7 +199,7 @@ Style : vif, un peu maladroit, avec un léger rebond à l'arrivée. Durées de d
 | Tour passé | le compteur fait un petit saut et baisse de 1 | 300 ms | `interface/turns-to-skip-` |
 | Vol annoncé | le voleur traverse l'écran en courant, puis l'alerte s'ouvre chez la cible | 700 ms | `logo/runaway`, `interface/panel` |
 | Vol réussi | les deux cartes se croisent avec leurs marqueurs | 600 ms | `cards/` |
-| Double nœud | le nœud tombe sur la carte Vol, qui tremble puis va avec les cartes utilisées | 700 ms | `icons/double-knot`, `cards/steal` |
+| Antivol | le cadenas tombe sur la carte Vol, qui tremble puis va avec les cartes utilisées | 700 ms | `icons/antitheft`, `cards/steal` |
 | Espionner | la carte grandit au centre, se retourne, reste visible, puis se cache | 350 ms, 3 s de regard (4 s en solo), 350 ms | `cards/large/` |
 | Chaussette montrée | la carte d'un adversaire s'affiche en grand avec la question, puis se cache | 4 s | `cards/large/` |
 | Victoire | la bannière descend, les 4 cartes gagnantes arrivent en sautillant | 1000 ms | `interface/banner-won` |
@@ -215,7 +215,7 @@ Style : vif, un peu maladroit, avec un léger rebond à l'arrivée. Durées de d
 
 **Confort :** un appui accélère les animations, sauf le temps pour réagir à un Vol. Si le téléphone demande de réduire les animations, les remplacer par un simple fondu.
 
-**Sons :** le kit n'en contient pas. À prévoir : carte retournée, marqueur posé, OUI, NON, Vol, Double nœud, paire, victoire, défaite, musique légère.
+**Sons :** le kit n'en contient pas. À prévoir : carte retournée, marqueur posé, OUI, NON, Vol, Antivol, paire, victoire, défaite, musique légère.
 
 ## 10. Choix à confirmer avec l'auteur
 
@@ -224,8 +224,8 @@ Les règles du jeu de cartes ne disent rien sur ces points. La colonne du milieu
 | Point | Valeur de départ | Pourquoi |
 |---|---|---|
 | Qui commence | tirage au sort | juste et rapide |
-| Temps pour jouer un Double nœud | 10 secondes, puis « Laisser faire » | évite de bloquer la partie |
-| Alerte de Vol si la cible n'a plus de Double nœud | afficher la même attente courte aux autres | sinon ils devinent sa main |
+| Temps pour jouer un Antivol | 10 secondes, puis « Laisser faire » | évite de bloquer la partie |
+| Alerte de Vol si la cible n'a plus d'Antivol | afficher la même attente courte aux autres | sinon ils devinent sa main |
 | Temps pour jouer son tour | 30 secondes, en ligne comme en local ; à la fin, le tour est passé | rythme |
 | Blocage | plus aucune paire possible dans la ligne d'aucun joueur, et plus aucun Vol en main | un Vol peut encore créer une paire |
 | Égalité lors d'un blocage | victoire partagée | la règle ne tranche pas |
@@ -242,7 +242,7 @@ Principe qui a bien fonctionné en simulation :
 2. Calculer la chance de réussite de chaque paire.
 3. Si une paire atteint environ 70 %, la proposer.
 4. Sinon, si un Vol donne environ 70 % de chances de faire ensuite une paire, voler.
-5. Sinon, utiliser le Courant d'air sur la chaussette la plus incertaine.
+5. Sinon, utiliser le Clin d'œil sur la chaussette la plus incertaine.
 6. Sinon, poser la question qui apprend le plus.
 
 Le niveau se règle avec le seuil : un robot facile propose dès 40 % et oublie des informations.
@@ -278,14 +278,14 @@ Ces points décrivent le comportement voulu. Décision de l'auteur : ne pas les 
 Les réponses et les paires attendues sont aussi dans `data/test-cases.json`.
 
 - 49 chaussettes et 48 cartes Action au départ, jamais de doublon ni de perte.
-- Chaque joueur a 8 cartes Action : 3 à 6 Vols, 1 à 4 Doubles nœuds et 1 à 3 Courants d'air.
+- Chaque joueur a 8 cartes Action : 3 à 6 Vols, 1 à 4 Antivols et 1 à 3 Clins d'œil.
 - Passepartout : OUI aux 5 questions. À trous : NON aux 5 questions. Double face : OUI à 2 questions sur 5.
 - Paires valides : À fleurs + À fleurs, Passepartout + Passepartout, Passepartout + De nuit, À fleurs + Double face À fleurs / De nuit, deux Double face avec une famille commune.
 - Paires refusées : À fleurs + De nuit, À trous + À trous, À trous + Passepartout, deux Double face sans famille commune.
 - Aucune animation ne montre à un joueur la face de ses chaussettes, sauf Espionner et une paire réussie. Les chaussettes des autres ne se voient que pendant une question ou une paire proposée.
 - Trois erreurs, puis une quatrième : 2, 3, 4 et 4 tours à passer.
 - Après un Vol, chaque marqueur est encore sur sa chaussette d'origine.
-- Un joueur qui passe ses tours peut quand même jouer un Double nœud.
+- Un joueur qui passe ses tours peut quand même jouer un Antivol.
 - Les données envoyées à l'appareil d'un joueur ne contiennent jamais ses chaussettes cachées.
 
 ## 14. À savoir avant de publier

@@ -16,7 +16,7 @@
  "steal_alert": "{player} veut te voler !",
  "steal_detail": "Sa {n}e chaussette contre ta {m}e.",
  "steal_done": "Les deux chaussettes sont échangées.",
- "steal_cancelled": "Double nœud ! Le Vol est perdu.",
+ "steal_cancelled": "Antivol ! Le Vol est perdu.",
  "peek_choose": "Choisis la chaussette à regarder.",
  "peek_only_you": "Toi seul la vois.",
  "peek_mark": "Veux-tu la marquer ?",
@@ -47,7 +47,7 @@
  "keep_playing": "Continuer",
  "quit": "Quitter",
  "steal_tap_line": "Touche la ligne d'un adversaire pour l'agrandir.",
- "knot_hint": "Il se joue quand on te vole.",
+ "antitheft_hint": "Il se joue quand on te vole.",
  "wait_turn": "Attends ton tour pour jouer cette carte.",
  "solo": "Jouer seul",
  "online": "Jouer",
@@ -78,14 +78,17 @@
  "error_no_seat": "Cette partie n'existe plus.",
  "error_old_version": "Mets le jeu à jour pour jouer en ligne.",
  "tutorial": "Tutoriel",
- "tutorial_ask": "Tu ne vois jamais tes chaussettes. Touche « Demander », ta 1re chaussette, puis « à rayures ».",
- "tutorial_ask_again": "Léa t'a montré sa chaussette : retiens-la. Demande maintenant si ta 2e est à rayures.",
- "tutorial_pair": "Deux à rayures ! Touche « Proposer une paire », puis ta 1re et ta 2e chaussette.",
- "tutorial_block": "Léa veut échanger une chaussette avec toi. Touche « Double nœud ! » pour l'en empêcher.",
- "tutorial_peek": "Touche ta carte « Courant d'air », à droite, puis ta 3e chaussette pour la regarder.",
- "tutorial_mark": "Toi seul l'as vue. Marque-la « de nuit » pour t'en souvenir.",
- "tutorial_steal": "La 1re de Léa est de nuit, tu l'as vue ! Touche « Vol », ta 5e chaussette, puis sa 1re.",
- "tutorial_win": "Tu as deux chaussettes de nuit, la 3e et la 5e. Propose la paire pour gagner !",
+ "tutorial_ask": "Tu ne vois jamais tes chaussettes. Demande :",
+ "tutorial_ask_again": "Retiens la chaussette de Léa. Demande encore :",
+ "tutorial_pair": "Deux à rayures ! Propose la paire :",
+ "tutorial_block": "Léa veut échanger une chaussette avec toi. Bloque le Vol avec ton Antivol.",
+ "tutorial_peek": "Regarde une de tes chaussettes, toi seul :",
+ "tutorial_mark": "Toi seul l'as vue. Marque-la pour t'en souvenir :",
+ "tutorial_steal": "La 1re de Léa est de nuit. Prends-la :",
+ "tutorial_win": "Deux de nuit ! Propose la paire pour gagner :",
+ "tutorial_your": "ta {n}",
+ "tutorial_your_two": "{n} et {m}",
+ "tutorial_their": "{n} de {player}",
  "tutorial_wrong": "Pas encore : suis la consigne.",
  "tutorial_end": "Tu sais jouer : 2 paires et c'est gagné !",
  "rules_title": "Règles",
@@ -109,8 +112,8 @@
    "color": "blue",
    "lines": [
     "Chaque joueur reçoit 6 chaussettes, en ligne devant lui, face cachée pour tout le monde, lui compris.",
-    "Chacun reçoit 3 Vols, 1 Double nœud et 1 Courant d'air.",
-    "On mélange 18 cartes : 8 Vols, 8 Doubles nœuds et 2 Courants d'air. Chacun en pioche 3, en secret.",
+    "Chacun reçoit 3 Vols, 1 Antivol et 1 Clin d'œil.",
+    "On mélange 18 cartes : 8 Vols, 8 Antivols et 2 Clins d'œil. Chacun en pioche 3, en secret.",
     "Les cartes restantes sont écartées sans être vues. Ensuite, il n'y a plus de pioche."
    ]
   },
@@ -137,14 +140,14 @@
    "color": "pink",
    "lines": [
     "Tu joues un Vol et tu échanges une de tes chaussettes avec celle d'un adversaire. Personne ne les regarde. Les marqueurs suivent leur chaussette.",
-    "Double nœud : il annule un Vol qui te vise, à tout moment, même quand tu passes ton tour. Les deux cartes sont perdues."
+    "Antivol : il annule un Vol qui te vise, à tout moment, même quand tu passes ton tour. Les deux cartes sont perdues."
    ]
   },
   {
    "title": "Espionner",
    "color": "blue",
    "lines": [
-    "Tu joues un Courant d'air et tu regardes une de tes chaussettes, toi seul.",
+    "Tu joues un Clin d'œil et tu regardes une de tes chaussettes, toi seul.",
     "Tu peux la marquer ou te taire, mais le marqueur doit être vrai."
    ]
   },

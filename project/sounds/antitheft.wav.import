@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://ciual30xrkwlr"
-path="res://.godot/imported/double-knot.wav-52c598e476cbe46d3aa5e0c2e2659eaf.sample"
+uid="uid://spvq8tochtdk"
+path="res://.godot/imported/antitheft.wav-e96a024b5ba1a1eb79353b2298d4ca95.sample"
 
 [deps]
 
-source_file="res://sounds/double-knot.wav"
-dest_files=["res://.godot/imported/double-knot.wav-52c598e476cbe46d3aa5e0c2e2659eaf.sample"]
+source_file="res://sounds/antitheft.wav"
+dest_files=["res://.godot/imported/antitheft.wav-e96a024b5ba1a1eb79353b2298d4ca95.sample"]
 
 [params]
 
