@@ -70,7 +70,7 @@ Pour `game.gd`, passer la graine du hasard en paramètre : une partie peut être
 | Cartes, bulles, avatars | `TextureRect` | taille fixée par la scène, proportions gardées |
 | Panneaux étirés | `NinePatchRect` | voir ci-dessous |
 | Fonds | `TextureRect` en mode répétition (tile) | un carreau mesure 315 × 440 unités à l'écran |
-| Textes | `Label` avec le thème | police `GochiHand-Regular.ttf`, encre `#3B2A20` |
+| Textes | `Label` avec le thème | police `AtkinsonHyperlegible-Bold.ttf`, encre `#3B2A20` |
 | Chronomètre | `TextureProgressBar` | `timer` dessous, `timer-full` dessus |
 
 - **Panneaux étirés :** `NinePatchRect` dessine les coins à la taille de l'image, donc beaucoup trop gros. Donner au nœud 3 fois la taille voulue et une échelle de 0,33. Les marges du document principal sont en pixels de l'image.

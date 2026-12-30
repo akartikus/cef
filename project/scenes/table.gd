@@ -893,8 +893,9 @@ func _draw_opponent(seat: int, y: float) -> void:
 	if not _compact():
 		Kit.image(_content, "avatars/%s.png" % info["avatar"], Rect2(20, y + 12, 44, 44))
 		Kit.label(_content, info["name"], Rect2(10, y + 57, 64, 22), 16)
-		_draw_played(player, Vector2(80, y + 4), "paper")
-		_draw_line(seat, Rect2(80, y + 30, 45, 63), 49.0, 20)
+		# Clear of a sock that grows to stand out.
+		_draw_played(player, Vector2(80, y + 1), "paper")
+		_draw_line(seat, Rect2(80, y + 32, 45, 63), 49.0, 20)
 	else:
 		var tall: bool = view["players"].size() == 4
 		var card := Vector2(42, 59) if tall else Vector2(36, 50)
@@ -926,9 +927,7 @@ func _draw_hand_count(count: int, rect: Rect2) -> void:
 			Vector2(18, 20))
 	var paper := Kit.panel(_content, tag, Kit.color("paper"))
 	paper.add_theme_stylebox_override("panel", Kit.box(Kit.color("paper"), 1, 6))
-	# The handwritten "5" reads like an "S" at this size: a plain digit here.
-	var number := Kit.label(_content, str(count), tag.grow_individual(3, 3, 3, 3), 16)
-	number.add_theme_font_override("font", ThemeDB.fallback_font)
+	Kit.label(_content, str(count), tag.grow_individual(3, 3, 3, 3), 16)
 
 
 func _draw_own_area() -> void:
@@ -1261,7 +1260,8 @@ func _draw_zoom() -> void:
 	var close := func() -> void:
 		_zoomed = -1
 		_redraw()
-	Sheet.surface(_content, "dialog", Rect2(16, _mid(160), 358, 478))
+	var choosing := my_turn() and mode == "steal" and not own_slots.is_empty()
+	Sheet.surface(_content, "dialog", Rect2(16, _mid(160), 358, 478 if choosing else 424))
 	Kit.label(_content, referee.seats()[_zoomed]["name"], Rect2(70, _mid(184), 250, 44),
 			Sheet.size_of("title"))
 	Kit.button(_content, "round-close", Rect2(306, _mid(182), 44, 47), "Fermer", close)
@@ -1275,7 +1275,7 @@ func _draw_zoom() -> void:
 		card.setup(catalog, sock, rect, 34, _zoomed == target and i == target_slot)
 		card.disabled = won != null or sock == null
 		card.pressed.connect(tap_card.bind(_zoomed, i))
-	if my_turn() and mode == "steal" and not own_slots.is_empty():
+	if choosing:
 		Kit.label(_content, Kit.text("steal_choose_other"), Rect2(40, _mid(576), 310, 36),
 				Sheet.size_of("text"))
 

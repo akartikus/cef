@@ -1,7 +1,7 @@
 extends "res://scenes/screen.gd"
 ## The rules of the game, one panel per part. The texts come from data/texts-fr.json.
 
-const TEXT_WIDTH := 316.0
+const TEXT_WIDTH := 334.0
 const TEXT_SIZE := 20
 
 
@@ -33,7 +33,8 @@ func _draw_screen(height: float) -> void:
 		Kit.panel(page, Rect2(12, y, 366, text_height + 68), Kit.color("seat"))
 		Kit.label(page, part["title"], Rect2(28, y + 10, 334, 36), 24,
 				HORIZONTAL_ALIGNMENT_LEFT)
-		Kit.label(page, value, Rect2(28, y + 52, TEXT_WIDTH + 18, text_height), TEXT_SIZE,
+		var body := Kit.label(page, value, Rect2(28, y + 52, TEXT_WIDTH, text_height), TEXT_SIZE,
 				HORIZONTAL_ALIGNMENT_LEFT)
+		body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		y += text_height + 80.0
 	page.custom_minimum_size = Vector2(390, y + 20.0)

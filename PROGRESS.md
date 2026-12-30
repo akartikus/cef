@@ -59,6 +59,15 @@ APK de test : `godot --headless --path project --export-debug Android ../build/s
 - Un seul style de bouton principal (crème teinté jaune) ; le niveau des robots se choisit sur des tuiles plates, les boutons dessinés restent pour les actions.
 - Règles sur des panneaux plats ; onglet de l'aide actif en jaune ; « ou rejoins tes amis » en ligne ; la main pleine reste dans la marge.
 
+## Police (30/12/2026)
+
+- Atkinson Hyperlegible Bold partout, à la place de Gochi Hand (trop dessinée pour l'auteur). Les textes dessinés dans les images (titre, bannières, noms sur les cartes) gardent l'ancienne.
+- Les pages d'aide « Les paires » et « Ton tour » sont du texte (`help_pages` dans `texts-fr.json`), plus des images.
+
+## Dernière repasse des écrans (30/12/2026)
+
+- Messages : lignes équilibrées, sans mot seul en fin (`sheet.gd`). « Cartes jouées » dégagé des chaussettes en surbrillance, marges égales dans les règles et l'aide, ligne agrandie sans vide en bas.
+
 ## Problèmes connus
 
 - En ligne : ni l'aide ni « Quitter » ne mettent la partie en pause. Si le créateur ferme l'application dans le salon, personne ne peut lancer tant qu'il n'est pas revenu.

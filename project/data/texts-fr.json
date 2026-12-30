@@ -91,6 +91,8 @@
  "rules_title": "Règles",
  "or_join": "ou rejoins tes amis",
  "replay": "Rejouer",
+ "help_turn_intro": "Une seule action, au choix",
+ "help_pages": {"pairs": [{"title": "Même famille", "text": "Deux pareilles font une paire."}, {"title": "Passepartout", "text": "Toujours OUI. Paire avec tout, sauf À trous."}, {"title": "Double face", "text": "OUI pour ses deux familles."}, {"title": "À trous", "text": "Toujours NON. Jamais de paire."}], "turn": [{"title": "Demander", "text": "« Est-ce une chaussette à fleurs ? »"}, {"title": "Proposer une paire", "text": "NON : passe 2 tours, puis 3, puis 4."}, {"title": "Voler", "text": "Échange avec un adversaire."}, {"title": "Espionner", "text": "Regarde une de tes chaussettes."}]},
  "turn_hint": "Demande, propose ou joue une carte.",
  "time_up": "Temps écoulé, ton tour est passé.",
  "pair_shown": "{player} propose une paire.",

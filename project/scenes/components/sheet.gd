@@ -36,15 +36,19 @@ static func build(parent: Control, kind: String, at: Vector2, parts: Array,
 	var inner := width - pad.x * 2.0 - side
 	var font := parent.get_theme_default_font()
 	var heights: Array[float] = []
+	var widths: Array[float] = []
 	var total := 0.0
 	for part: Dictionary in parts:
 		var tall := BUTTON_HEIGHT
+		var wide := inner
 		if part.has("text"):
 			tall = font.get_multiline_string_size(part["text"], HORIZONTAL_ALIGNMENT_CENTER,
 					inner, size_of(part["role"])).y
+			wide = _balanced(font, part["text"], inner, size_of(part["role"]))
 		elif part.has("node"):
 			tall = part["size"].y
 		heights.append(tall)
+		widths.append(wide)
 		total += tall
 	total += look["gap"] * maxi(0, parts.size() - 1)
 	# A short text stays centred next to a taller icon.
@@ -66,7 +70,8 @@ static func build(parent: Control, kind: String, at: Vector2, parts: Array,
 		var part: Dictionary = parts[i]
 		var area := Rect2(pad.x + side, y, inner, heights[i])
 		if part.has("text"):
-			_text(box, part, area)
+			_text(box, part, area.grow_individual(
+					-(inner - widths[i]) / 2.0, 0, -(inner - widths[i]) / 2.0, 0))
 		elif part.has("node"):
 			var node: Control = part["node"]
 			box.add_child(node)
@@ -87,6 +92,19 @@ static func surface(parent: Control, kind: String, rect: Rect2) -> void:
 
 static func size_of(role: String) -> int:
 	return int(Kit.style["font"][role])
+
+
+## The narrowest width that keeps the same number of lines, so that no line is left
+## with a single word.
+static func _balanced(font: Font, value: String, width: float, size: int) -> float:
+	var tall := font.get_multiline_string_size(value, HORIZONTAL_ALIGNMENT_CENTER, width, size).y
+	if tall <= font.get_height(size):
+		return width
+	var wide := width
+	while wide > width / 2.0 and font.get_multiline_string_size(value,
+			HORIZONTAL_ALIGNMENT_CENTER, wide - 8.0, size).y <= tall:
+		wide -= 8.0
+	return wide
 
 
 static func _text(parent: Control, part: Dictionary, area: Rect2) -> void:

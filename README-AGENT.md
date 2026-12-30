@@ -175,7 +175,7 @@ Règles d'utilisation :
 Valeurs exactes dans `data/style.json`. Textes dans `data/texts-fr.json`.
 
 - **Dessin :** croquis à l'encre, colorié au crayon. Traits un peu irréguliers.
-- **Police :** Gochi Hand partout (`fonts/`, licence libre jointe). Taille minimale : 16 points.
+- **Police :** Atkinson Hyperlegible Bold partout (`fonts/`, licence libre jointe), choisie par l'auteur le 30/12/2026 pour la lisibilité. Les textes dessinés dans les images gardent Gochi Hand. Taille minimale : 16 points.
 - **Encre :** brun foncé `#3B2A20`, jamais de noir pur.
 - **À éviter :** dégradés, ombres floues, effets brillants, boutons standards du système, mains ou bras sur les chaussettes, écrans surchargés.
 - **Accessibilité :** chaque famille se reconnaît à son motif, pas seulement à sa couleur. Garder les libellés pour les lecteurs d'écran. Cibles tactiles d'au moins 44 points.
@@ -291,5 +291,5 @@ Les réponses et les paires attendues sont aussi dans `data/test-cases.json`.
 ## 14. À savoir avant de publier
 
 - Les illustrations ont été faites avec l'aide d'une IA. Vérifier les règles de déclaration de chaque boutique.
-- La police Gochi Hand a sa propre licence : garder `fonts/LICENSE.txt` dans l'application.
+- La police Atkinson Hyperlegible a sa propre licence : garder `fonts/LICENSE-AtkinsonHyperlegible.txt` dans l'application.
 - Vérifier que le nom « Chaussettes en fuite » est libre avant la publication.
